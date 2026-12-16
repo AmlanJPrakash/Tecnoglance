@@ -92,3 +92,111 @@ html.lenis body {
   background: radial-gradient(circle at 80% 15%, rgba(219, 141, 83, 0.06), transparent 48%),
     linear-gradient(180deg, #faf7f2 0%, #f5f0e8 100%);
 }
+
+/* =========================================================
+   DARK MODE (html.dark) — Preserves Brand Navy & Copper Ink
+   ========================================================= */
+html.dark body {
+  background-color: #09131c;
+  color: #e2e8f0;
+}
+
+html.dark .bg-\[\#F8FAFC\] {
+  background-color: #0b1622 !important;
+}
+
+html.dark .bg-white {
+  background-color: #10202e !important;
+}
+
+html.dark .bg-white\/95 {
+  background-color: rgba(16, 32, 46, 0.94) !important;
+}
+
+html.dark .bg-\[\#F2F6F9\],
+html.dark .bg-\[\#F4F7FA\],
+html.dark .bg-\[\#FBF5EF\] {
+  background-color: #15283a !important;
+}
+
+html.dark .surface-paper-warm {
+  background: radial-gradient(circle at 80% 15%, rgba(219, 141, 83, 0.08), transparent 48%),
+    linear-gradient(180deg, #10202e 0%, #0b1622 100%) !important;
+}
+
+html.dark .text-\[\#1D394B\] {
+  color: #f1f5f9 !important;
+}
+
+html.dark .text-\[\#475569\],
+html.dark .text-\[\#526475\],
+html.dark .text-\[\#64748B\] {
+  color: #cbd5e1 !important;
+}
+
+html.dark .border-\[\#E2E8F0\],
+html.dark .border-\[\#CBD5E1\],
+html.dark .border-\[\#E6E2DC\] {
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+
+html.dark .card-static,
+html.dark .card-tactile {
+  background-color: #132638 !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 6px 18px -6px rgba(0, 0, 0, 0.45);
+}
+
+html.dark .card-tactile:hover {
+  border-color: rgba(219, 141, 83, 0.55) !important;
+}
+
+html.dark input,
+html.dark textarea {
+  background-color: #0e1c29 !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(148, 163, 184, 0.3) !important;
+}
+
+html.dark header img[alt*="Tecnoglance"],
+html.dark footer img[alt*="Tecnoglance"] {
+  filter: brightness(0) invert(1);
+}
+
+/* =========================================================
+   ACCESSIBILITY UTILITIES
+   ========================================================= */
+html.a11y-text-lg {
+  font-size: 112.5%;
+}
+
+html.a11y-text-xl {
+  font-size: 125%;
+}
+
+html.a11y-readable body {
+  letter-spacing: 0.03em;
+  word-spacing: 0.08em;
+  line-height: 1.75;
+}
+
+html.a11y-contrast body {
+  filter: contrast(1.14);
+}
+
+html.a11y-links a {
+  text-decoration: underline !important;
+  text-decoration-color: #db8d53 !important;
+  text-underline-offset: 3px;
+}
+
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}

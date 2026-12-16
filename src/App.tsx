@@ -3,6 +3,7 @@ import { SmoothScrollProvider } from './components/SmoothScrollProvider';
 import { PageOpeningCurtain, PageTransitionShell } from './components/AbstractPageTransition';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { AccessibilityWidget } from './components/AccessibilityWidget';
 import { HomePage } from './pages/HomePage';
 import { ServicesPage } from './pages/ServicesPage';
 import { AboutPage } from './pages/AboutPage';
@@ -51,6 +52,7 @@ export function App() {
             </PageTransitionShell>
           </main>
           <Footer />
+          <AccessibilityWidget />
         </div>
       </SmoothScrollProvider>
     </BrowserRouter>

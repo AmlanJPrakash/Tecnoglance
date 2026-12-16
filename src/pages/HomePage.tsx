@@ -5,7 +5,6 @@ import { ArrowUpRight } from 'lucide-react';
 import { AbstractVisual, Reveal } from '../components/AbstractPageTransition';
 import { ProductionPipelineSection } from '../components/ProductionPipelineSection';
 import { ContactBanner } from '../components/ContactBanner';
-import { HomeChatWidget } from '../components/HomeChatWidget';
 import { BLOG_POSTS } from '../data/blogData';
 
 const HOME_SERVICES: {
@@ -557,7 +556,6 @@ export const HomePage: React.FC = () => {
       </section>
 
       <ContactBanner />
-      <HomeChatWidget />
     </div>
   );
 };

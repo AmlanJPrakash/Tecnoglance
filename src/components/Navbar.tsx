@@ -1,10 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
 import { SERVICES_DATA } from '../data/servicesData';
 import { BLOG_POSTS } from '../data/blogData';
 import { PRODUCTS_LIST } from '../pages/ProductsPage';
+import { loadA11yState, toggleThemeMode } from './AccessibilityWidget';
 
 type DropdownMenuKey = 'services' | 'products' | null;
 
@@ -12,6 +13,7 @@ export const Navbar: React.FC = () => {
   const { pathname } = useLocation();
   const [openMenu, setOpenMenu] = useState<DropdownMenuKey>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isDark, setIsDark] = useState<boolean>(() => loadA11yState().dark);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const featuredBlog = BLOG_POSTS[0];
@@ -35,9 +37,15 @@ export const Navbar: React.FC = () => {
     };
     document.addEventListener('mousedown', handleClickOutside);
     document.addEventListener('keydown', handleKeyDown);
+    const onSync = (e: Event) => {
+      const detail = (e as CustomEvent<{ dark: boolean }>).detail;
+      if (detail) setIsDark(detail.dark);
+    };
+    window.addEventListener('tc-a11y-sync', onSync);
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('tc-a11y-sync', onSync);
     };
   }, []);
 
@@ -144,8 +152,18 @@ export const Navbar: React.FC = () => {
             })}
           </nav>
 
-          {/* Contact CTA + Mobile Menu Toggle */}
-          <div className="flex items-center gap-3">
+          {/* Theme Toggle + Contact CTA + Mobile Menu Toggle */}
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setIsDark(toggleThemeMode())}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[#E2E8F0] bg-[#F8FAFC] text-[#1D394B] transition-colors hover:border-[#DB8D53] hover:text-[#DB8D53]"
+            >
+              {isDark ? <Sun className="h-4 w-4 text-[#DB8D53]" /> : <Moon className="h-4 w-4" />}
+            </button>
+
             <Link
               to="/contact"
               className="hidden items-center gap-2 rounded-[4px] bg-[#366684] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#DB8D53] sm:inline-flex"
