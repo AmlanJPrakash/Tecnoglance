@@ -33,7 +33,6 @@ export const InnerPageHero: React.FC<InnerPageHeroProps> = ({
   secondaryCta,
   imageSrc,
   imageAlt,
-  imageLabel,
   objectPosition = 'object-center',
 }) => {
   const { scrollToId } = useSmoothScroll();
@@ -171,15 +170,6 @@ export const InnerPageHero: React.FC<InnerPageHeroProps> = ({
               transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
             />
           </svg>
-
-          {/* Image Caption Badge */}
-          {imageLabel && (
-            <div className="absolute bottom-8 left-[16%] z-10 rounded-[3px] border border-white/15 bg-[#1D394B]/90 px-4 py-2 shadow-lg backdrop-blur-md">
-              <span className="font-mono text-[11px] font-medium tracking-[0.14em] text-white uppercase">
-                {imageLabel}
-              </span>
-            </div>
-          )}
         </div>
       </div>
     </section>

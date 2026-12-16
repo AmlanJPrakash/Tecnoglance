@@ -146,15 +146,6 @@ export const AbstractVisual: React.FC<{
       ) : (
         <div className="bg-coord-grid-dark h-full w-full" />
       )}
-
-      {label && (
-        <div className="absolute bottom-4 left-4 flex items-center gap-2.5 bg-[#1D394B]/90 px-3 py-1.5 backdrop-blur-sm">
-          <span className="h-0.5 w-4 bg-[#DB8D53]" />
-          <span className="font-mono text-[11px] tracking-[0.14em] text-white/95 uppercase">
-            {label}
-          </span>
-        </div>
-      )}
     </div>
   );
 };
