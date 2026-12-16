@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #1d394b;
+  --color-navy-900: #366684;
+  --color-navy-800: #2b536c;
+  --color-navy-700: #457b9d;
+  --color-orange-accent: #db8d53;
+  --color-orange-hover: #c57840;
+  --color-orange-light: #fbf5ef;
+  --color-peach-backdrop: #f7ece1;
+  --color-slate-surface: #f8fafc;
+  --color-border-subtle: #e2e8f0;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Editorial coordinate grid background utility */
+.bg-coord-grid {
+  background-image:
+    linear-gradient(to right, rgba(54, 102, 132, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(54, 102, 132, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-coord-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(54, 102, 132, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Human-crafted tactile card & surface depth */
+.card-static,
+.card-tactile {
+  border-radius: 6px;
+  border: 1px solid rgba(203, 213, 225, 0.78);
+  background-color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 6px -1px rgba(29, 57, 75, 0.05),
+    0 10px 24px -10px rgba(29, 57, 75, 0.08);
+}
+
+.card-tactile {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.card-tactile:hover {
+  border-color: rgba(54, 102, 132, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 6px 14px -3px rgba(29, 57, 75, 0.08),
+    0 22px 40px -14px rgba(54, 102, 132, 0.18);
+}
+
+/* Rich tonal gradient for steel-blue editorial rails */
+.rail-steel-depth {
+  background: radial-gradient(circle at 18% 12%, rgba(77, 134, 168, 0.35), transparent 55%),
+    linear-gradient(155deg, #366684 0%, #2a536c 55%, #1e3d50 100%);
+}
+
+/* Warm cotton-paper tonal depth */
+.surface-paper-warm {
+  background: radial-gradient(circle at 80% 15%, rgba(219, 141, 83, 0.06), transparent 48%),
+    linear-gradient(180deg, #faf7f2 0%, #f5f0e8 100%);
+}
