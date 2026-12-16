@@ -200,3 +200,21 @@ html.a11y-reduce-motion *::after {
   transition-duration: 0.001ms !important;
   scroll-behavior: auto !important;
 }
+
+@keyframes tc-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-tc-marquee {
+  animation: tc-marquee-scroll 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-tc-marquee:hover {
+  animation-play-state: paused;
+}

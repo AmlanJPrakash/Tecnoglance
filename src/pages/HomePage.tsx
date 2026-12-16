@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { AbstractVisual, Reveal } from '../components/AbstractPageTransition';
 import { ProductionPipelineSection } from '../components/ProductionPipelineSection';
@@ -136,6 +136,50 @@ const TECH_PLATFORMS = [
   'Python & Geospatial AI',
   'Standardized QA',
 ];
+
+const TESTIMONIALS = [
+  {
+    quote:
+      '“Dependable turnaround on high-density LiDAR classification and corridor QA workflows.”',
+    author: 'Infrastructure Partner',
+    role: 'Utility Engineering · India',
+  },
+  {
+    quote:
+      '“Greatest appreciation to you and your team for the outstanding job you did for us.”',
+    author: 'Steeve',
+    role: 'Geospatial Delivery',
+  },
+  {
+    quote: '“The best Auto CAD and GIS Service provider company.”',
+    author: 'Asish Kumar',
+    role: 'CAD & Mapping',
+  },
+];
+
+const ProductsTracingBeam: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start 75%', 'end 65%'],
+  });
+  const smoothScaleY = useSpring(scrollYProgress, { stiffness: 180, damping: 28 });
+
+  return (
+    <div ref={ref} className="relative pl-7 md:pl-12">
+      <div
+        aria-hidden="true"
+        className="absolute bottom-2 left-2 top-2 w-[2px] overflow-hidden bg-[#E2E8F0] md:left-3"
+      >
+        <motion.div
+          style={{ scaleY: smoothScaleY, transformOrigin: 'top' }}
+          className="h-full w-full bg-gradient-to-b from-[#366684] via-[#DB8D53] to-[#366684]"
+        />
+      </div>
+      {children}
+    </div>
+  );
+};
 
 export const HomePage: React.FC = () => {
   const latestPosts = BLOG_POSTS.slice(0, 3);
@@ -411,41 +455,42 @@ export const HomePage: React.FC = () => {
               </Link>
             </Reveal>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:col-span-8">
-              {OUR_PRODUCTS.map((product, idx) => (
-                <Reveal
-                  key={product.title}
-                  delay={idx * 0.06}
-                  className={idx % 2 === 1 ? 'md:translate-y-6' : ''}
-                >
-                  <Link
-                    to={product.to}
-                    className="card-tactile group flex h-full flex-col overflow-hidden hover:-translate-y-1"
-                  >
-                    <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[#E2E8F0] bg-[#F2F6F9]">
-                      <img
-                        src={product.imageSrc}
-                        alt={product.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    </div>
-                    <div className="flex flex-1 items-start justify-between gap-4 p-6">
-                      <div>
-                        <h3 className="font-display text-xl font-bold text-[#1D394B] transition-colors group-hover:text-[#366684]">
-                          {product.title}
-                        </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-[#475569]">
-                          {product.description}
-                        </p>
-                      </div>
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] bg-[#F2F6F9] text-[#366684] transition-colors group-hover:bg-[#DB8D53] group-hover:text-white">
-                        <ArrowUpRight className="h-4 w-4" />
-                      </span>
-                    </div>
-                  </Link>
-                </Reveal>
-              ))}
+            <div className="lg:col-span-8">
+              <ProductsTracingBeam>
+                <div className="space-y-6">
+                  {OUR_PRODUCTS.map((product, idx) => (
+                    <Reveal key={product.title} delay={idx * 0.05}>
+                      <Link
+                        to={product.to}
+                        className="card-tactile group block overflow-hidden p-3 hover:-translate-y-0.5"
+                      >
+                        <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12">
+                          <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] border border-[#E2E8F0] bg-[#F2F6F9] md:col-span-5">
+                            <img
+                              src={product.imageSrc}
+                              alt={product.title}
+                              loading="lazy"
+                              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                            />
+                          </div>
+                          <div className="p-2 md:col-span-7 md:pr-4">
+                            <h3 className="font-display text-2xl font-bold text-[#1D394B] transition-colors group-hover:text-[#366684]">
+                              {product.title}
+                            </h3>
+                            <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                              {product.description}
+                            </p>
+                            <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#366684] group-hover:text-[#DB8D53]">
+                              <span>View platform architecture</span>
+                              <ArrowUpRight className="h-3.5 w-3.5" />
+                            </span>
+                          </div>
+                        </div>
+                      </Link>
+                    </Reveal>
+                  ))}
+                </div>
+              </ProductsTracingBeam>
             </div>
           </div>
         </div>
@@ -507,49 +552,44 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* CLIENT PERSPECTIVES */}
+      {/* CLIENT PERSPECTIVES — Infinite Horizontal Marquee */}
       <section className="border-t border-[#E2E8F0] bg-[#F8FAFC] py-20">
         <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-24">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <Reveal className="lg:col-span-4">
+          <Reveal className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+            <div>
               <div className="h-1 w-14 bg-[#DB8D53]" />
-              <h2 className="mt-6 font-display text-3xl font-bold leading-tight text-[#1D394B] md:text-5xl">
+              <h2 className="mt-5 font-display text-3xl font-bold leading-tight text-[#1D394B] md:text-4xl">
                 What clients say.
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#475569]">
-                Long-term partnerships across geospatial engineering, CAD drafting, and software
-                delivery.
-              </p>
-              <Link
-                to="/about"
-                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#366684] transition-colors hover:text-[#DB8D53]"
-              >
-                <span>About Tecnoglance</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </Reveal>
+            </div>
+            <Link
+              to="/about"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#366684] transition-colors hover:text-[#DB8D53]"
+            >
+              <span>About Tecnoglance</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </Reveal>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:col-span-8">
-              <Reveal className="card-static p-8">
-                <div className="h-[3px] w-6 bg-[#DB8D53]" />
-                <blockquote className="mt-4 font-display text-xl font-semibold leading-snug text-[#1D394B]">
-                  “Greatest appreciation to you and your team for the outstanding job you did for
-                  us.”
-                </blockquote>
-                <p className="mt-6 font-mono text-xs text-[#64748B]">
-                  Steeve / Client testimonial
-                </p>
-              </Reveal>
-
-              <Reveal delay={0.08} className="card-static p-8 md:mt-8">
-                <div className="h-[3px] w-6 bg-[#DB8D53]" />
-                <blockquote className="mt-4 font-display text-xl font-semibold leading-snug text-[#1D394B]">
-                  “The best Auto CAD and GIS Service provider company.”
-                </blockquote>
-                <p className="mt-6 font-mono text-xs text-[#64748B]">
-                  Asish kumar / Client testimonial
-                </p>
-              </Reveal>
+          <div className="mt-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+            <div className="animate-tc-marquee flex w-max gap-6 py-2">
+              {[...TESTIMONIALS, ...TESTIMONIALS].map((t, idx) => (
+                <div
+                  key={`${t.author}-${idx}`}
+                  aria-hidden={idx >= TESTIMONIALS.length}
+                  className="card-static flex w-[340px] shrink-0 flex-col justify-between p-7 md:w-[410px]"
+                >
+                  <div>
+                    <div className="h-[3px] w-10 bg-[#DB8D53]" />
+                    <blockquote className="mt-5 font-display text-lg font-bold leading-snug text-[#1D394B]">
+                      {t.quote}
+                    </blockquote>
+                  </div>
+                  <p className="mt-6 font-mono text-xs text-[#64748B]">
+                    <span className="font-semibold text-[#1D394B]">{t.author}</span> · {t.role}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
