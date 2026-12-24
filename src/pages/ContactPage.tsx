@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight, CheckCircle2, MapPin, Phone, Mail, Globe } from 'lucide-react';
 import { AbstractVisual, Reveal } from '../components/AbstractPageTransition';
+import { CoordinatePulseCrosshair } from '../components/SubtleAbstractMotifs';
 import { InnerPageHero } from '../components/InnerPageHero';
 import { useSmoothScroll } from '../components/SmoothScrollProvider';
+import { HatchBand } from '../components/HatchBand';
 
 export const ContactPage: React.FC = () => {
   const { scrollToId } = useSmoothScroll();
@@ -51,7 +53,7 @@ export const ContactPage: React.FC = () => {
       <section className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-7">
         <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-4 px-6 md:flex-row md:items-center md:px-12 lg:px-24">
           <div className="flex items-center gap-4">
-            <span className="h-6 w-1 bg-[#DB8D53]" />
+            <span className="h-6 w-1 bg-accent-gradient-v" />
             <h2 className="font-display text-lg font-bold text-[#1D394B]">How can we help?</h2>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -75,13 +77,13 @@ export const ContactPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Enquiry Form + Steel-Blue Direct Contact Rail — Asymmetric 7/5 */}
-      <section id="enquiries" className="bg-white py-20">
-        <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-24">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+      {/* Enquiry Form + Steel-Blue Direct Contact Rail — Full-Width Hairline 7/5 Split */}
+      <section id="enquiries" className="border-t border-[#E2E8F0] bg-white">
+        <div className="mx-auto max-w-[1440px] border-x border-[#E2E8F0]">
+          <div className="grid grid-cols-1 divide-y divide-[#E2E8F0] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
             {/* 01 / PROJECT & SERVICE ENQUIRIES */}
-            <Reveal className="card-static p-8 md:p-10 lg:col-span-7">
-              <div className="h-1 w-16 bg-[#DB8D53]" />
+            <Reveal className="bg-white px-6 py-14 md:px-12 md:py-16 lg:col-span-7 lg:px-14">
+              <div className="h-1 w-16 bg-accent-gradient" />
               <h2 className="mt-6 font-display text-3xl font-bold text-[#1D394B]">
                 Send us a message
               </h2>
@@ -101,7 +103,7 @@ export const ContactPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="mt-6 rounded-[4px] bg-[#366684] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#DB8D53]"
+                    className="mt-6 rounded-[4px] bg-[#34637D] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1D394B]"
                   >
                     Send another message
                   </button>
@@ -159,7 +161,7 @@ export const ContactPage: React.FC = () => {
                   <div className="flex flex-wrap items-center gap-4 pt-2">
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-2 rounded-[4px] bg-[#366684] px-7 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#DB8D53]"
+                      className="inline-flex items-center gap-2 rounded-[4px] bg-[#34637D] px-7 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#1D394B]"
                     >
                       <span>Send message</span>
                       <ArrowUpRight className="h-4 w-4" />
@@ -176,13 +178,15 @@ export const ContactPage: React.FC = () => {
               )}
             </Reveal>
 
-            {/* 02 / DIRECT CONTACT — Steel-Blue Editorial Rail */}
-            <Reveal delay={0.1} className="lg:col-span-5 lg:mt-10">
-              <div id="direct" className="rail-steel-depth bg-coord-grid-dark rounded-[6px] p-8 text-white shadow-[0_18px_40px_-14px_rgba(29,57,75,0.28)] md:p-10">
-                <div className="h-1 w-14 bg-[#DB8D53]" />
+            {/* 02 / DIRECT CONTACT — Full-Height Steel-Blue Editorial Rail */}
+            <Reveal delay={0.1} className="lg:col-span-5">
+              <div id="direct" className="rail-steel-depth bg-coord-grid-dark relative flex h-full flex-col justify-center px-6 py-14 text-white md:px-10 md:py-16 lg:px-12">
+                <CoordinatePulseCrosshair className="absolute right-6 top-6 h-10 w-10 opacity-75" />
+                <div className="h-1 w-14 bg-accent-gradient" />
                 <h2 className="mt-6 font-display text-2xl font-bold">Call or email us</h2>
                 <p className="mt-2 text-sm text-slate-100/90">
-                  Prefer to reach out directly? Use the details below.
+                  Prefer to reach out directly? Our team typically replies within one business day
+                  (Monday – Saturday, 9:30 AM – 6:30 PM IST).
                 </p>
 
                 <div className="mt-8 space-y-6">
@@ -233,6 +237,8 @@ export const ContactPage: React.FC = () => {
         </div>
       </section>
 
+      <HatchBand variant="light" heightClassName="h-9 md:h-11" />
+
       {/* 03 / HEAD OFFICE — Asymmetric Overlapping Map + Card */}
       <section id="office" className="border-t border-[#E2E8F0] bg-[#F8FAFC] py-20">
         <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-24">
@@ -251,7 +257,7 @@ export const ContactPage: React.FC = () => {
               delay={0.1}
               className="card-static relative z-10 p-8 shadow-[0_20px_48px_-14px_rgba(29,57,75,0.16)] md:p-10 lg:col-span-5 lg:-ml-16"
             >
-              <div className="h-1 w-16 bg-[#DB8D53]" />
+              <div className="h-1 w-16 bg-accent-gradient" />
               <h2 className="mt-5 font-display text-3xl font-bold text-[#1D394B]">
                 Find us in Bhubaneswar
               </h2>
@@ -270,7 +276,7 @@ export const ContactPage: React.FC = () => {
                   href="https://maps.google.com/?q=E-51+Infocity+Patia+Bhubaneswar+Odisha+751024"
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-4 inline-flex items-center gap-2 rounded-[4px] bg-[#366684] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#DB8D53]"
+                  className="mt-4 inline-flex items-center gap-2 rounded-[4px] bg-[#34637D] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1D394B]"
                 >
                   <span>Get directions</span>
                   <ArrowUpRight className="h-4 w-4" />

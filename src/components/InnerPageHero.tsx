@@ -1,12 +1,11 @@
-import React, { useId } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
 import { Reveal } from './AbstractPageTransition';
 import { useSmoothScroll } from './SmoothScrollProvider';
 
 interface InnerPageHeroProps {
-  breadcrumb: React.ReactNode;
+  breadcrumb?: React.ReactNode;
   title: string;
   subtitle: string;
   primaryCta: {
@@ -33,143 +32,109 @@ export const InnerPageHero: React.FC<InnerPageHeroProps> = ({
   secondaryCta,
   imageSrc,
   imageAlt,
+  imageLabel,
   objectPosition = 'object-center',
 }) => {
   const { scrollToId } = useSmoothScroll();
-  const clipId = useId().replace(/:/g, '');
 
   return (
-    <section className="relative overflow-hidden border-b border-[#E2E8F0] bg-white lg:min-h-[70vh]">
-      {/* Left Text Container aligned to 1440px site grid */}
-      <div className="relative z-10 mx-auto flex max-w-[1440px] items-center px-6 md:px-12 lg:min-h-[70vh] lg:px-24">
-        <Reveal className="w-full py-12 md:py-16 lg:w-[48%] lg:py-16 lg:pr-12">
-          <div className="flex items-center gap-3">
-            <span className="h-[2px] w-5 shrink-0 bg-[#DB8D53]" />
-            <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] font-medium tracking-[0.14em] text-[#475569] uppercase">
-              {breadcrumb}
-            </div>
-          </div>
-
-          <h1 className="mt-6 font-display text-4xl font-bold leading-[1.06] tracking-tight text-[#1D394B] md:text-5xl lg:text-[58px]">
-            {title}
-          </h1>
-
-          <p className="mt-6 max-w-lg text-base leading-relaxed text-[#526475] md:text-lg">
-            {subtitle}
-          </p>
-
-          <div className="mt-9 flex flex-wrap items-center gap-3.5">
-            {primaryCta.scrollTo ? (
-              <button
-                type="button"
-                onClick={() => scrollToId(primaryCta.scrollTo!)}
-                className="inline-flex items-center gap-2 rounded-[5px] bg-[#DB8D53] px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#C57840]"
+    <section className="border-b border-[#E2E8F0] bg-white pt-[68px]">
+      <div className="mx-auto max-w-[1440px] border-x border-[#E2E8F0]">
+        <div className="grid grid-cols-1 lg:grid-cols-12">
+          {/* Left Copy Column */}
+          <div className="flex flex-col justify-between px-6 py-14 md:px-12 md:py-20 lg:col-span-7 lg:px-16">
+            <Reveal trigger="mount">
+              <nav
+                aria-label="Breadcrumb"
+                className="flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-[#64748B] uppercase"
               >
-                <span>{primaryCta.label}</span>
-                <ArrowDown className="h-4 w-4" />
-              </button>
-            ) : (
-              <Link
-                to={primaryCta.to || '/contact'}
-                className="inline-flex items-center gap-2 rounded-[5px] bg-[#DB8D53] px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#C57840]"
-              >
-                <span>{primaryCta.label}</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            )}
+                {breadcrumb ?? (
+                  <>
+                    <Link to="/" className="transition-colors hover:text-[#34637D]">
+                      Home
+                    </Link>
+                    <span>/</span>
+                    <span className="text-[#1D394B]">{title}</span>
+                  </>
+                )}
+              </nav>
 
-            {secondaryCta &&
-              (secondaryCta.scrollTo ? (
-                <button
-                  type="button"
-                  onClick={() => scrollToId(secondaryCta.scrollTo!)}
-                  className="inline-flex items-center gap-2 rounded-[4px] border border-[#CBD5E1] bg-white px-7 py-4 text-sm font-semibold text-[#1D394B] transition-colors hover:border-[#366684] hover:bg-[#F2F6F9]"
-                >
-                  <span>{secondaryCta.label}</span>
-                  <ArrowDown className="h-4 w-4" />
-                </button>
-              ) : (
-                <Link
-                  to={secondaryCta.to || '/contact'}
-                  className="inline-flex items-center gap-2 rounded-[4px] border border-[#CBD5E1] bg-white px-7 py-4 text-sm font-semibold text-[#1D394B] transition-colors hover:border-[#366684] hover:bg-[#F2F6F9]"
-                >
-                  <span>{secondaryCta.label}</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-              ))}
-          </div>
-        </Reveal>
-      </div>
+              <div className="bg-accent-gradient mt-7 h-1 w-14" />
 
-      {/* Right Full-Bleed Sweeping Curved Image (zero right gap on any viewport width) */}
-      <div className="relative h-[400px] w-full sm:h-[460px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[54%]">
-        <div className="relative h-full w-full overflow-hidden">
-          <svg className="absolute h-0 w-0" aria-hidden="true">
-            <defs>
-              <clipPath id={clipId} clipPathUnits="objectBoundingBox">
-                <path d="M 0.34,0 L 1,0 L 1,1 L 0.08,1 C -0.02,0.82 0.04,0.44 0.34,0 Z" />
-              </clipPath>
-            </defs>
-          </svg>
+              <h1 className="mt-6 font-display font-semibold text-[#1D394B]">
+                {title}
+              </h1>
 
-          {/* Clipped Image */}
-          <div
-            className="relative h-full w-full bg-[#366684]"
-            style={{ clipPath: `url(#${clipId})` }}
-          >
-            <motion.img
-              src={encodeURI(imageSrc)}
-              alt={imageAlt}
-              initial={{ scale: 1.02 }}
-              animate={{ scale: [1.02, 1.06, 1.02] }}
-              transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-              className={`h-full w-full object-cover ${objectPosition} will-change-transform`}
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1D394B]/55 via-transparent to-transparent" />
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#475569] md:text-lg">
+                {subtitle}
+              </p>
 
-            {/* Bottom-Right Sweeping Animated Copper & Steel-Blue Accent */}
-            <motion.svg
-              viewBox="0 0 220 120"
-              className="pointer-events-none absolute bottom-0 right-0 h-24 w-44 md:h-32 md:w-60"
-              fill="none"
-              preserveAspectRatio="none"
-              animate={{ scale: [1, 1.05, 1], x: [0, -3, 0], y: [0, -2, 0] }}
-              transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
-              style={{ transformOrigin: '220px 120px' }}
-            >
-              <path d="M 15,120 Q 125,75 220,0 L 220,120 Z" fill="#366684" fillOpacity="0.45" />
-              <path d="M 40,120 Q 140,85 220,15 L 220,120 Z" fill="#DB8D53" />
-            </motion.svg>
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                {primaryCta.scrollTo ? (
+                  <button
+                    type="button"
+                    onClick={() => scrollToId(primaryCta.scrollTo!)}
+                    className="group inline-flex h-11 items-stretch overflow-hidden rounded-[4px] border border-[#1D394B] bg-[#1D394B] text-sm font-medium text-white transition-colors hover:border-[#34637D] hover:bg-[#34637D]"
+                  >
+                    <span className="flex items-center px-5">{primaryCta.label}</span>
+                    <span className="flex w-10 items-center justify-center border-l border-[#1D394B] bg-[#F8FAFC] text-[#1D394B] transition-colors group-hover:bg-white group-hover:text-[#34637D]">
+                      <ArrowDown className="h-4 w-4" />
+                    </span>
+                  </button>
+                ) : (
+                  <Link
+                    to={primaryCta.to || '/contact'}
+                    className="group inline-flex h-11 items-stretch overflow-hidden rounded-[4px] border border-[#1D394B] bg-[#1D394B] text-sm font-medium text-white transition-colors hover:border-[#34637D] hover:bg-[#34637D]"
+                  >
+                    <span className="flex items-center px-5">{primaryCta.label}</span>
+                    <span className="flex w-10 items-center justify-center border-l border-[#1D394B] bg-[#F8FAFC] text-[#1D394B] transition-colors group-hover:bg-white group-hover:text-[#34637D]">
+                      <ArrowRight className="h-4 w-4" />
+                    </span>
+                  </Link>
+                )}
+
+                {secondaryCta &&
+                  (secondaryCta.scrollTo ? (
+                    <button
+                      type="button"
+                      onClick={() => scrollToId(secondaryCta.scrollTo!)}
+                      className="inline-flex h-11 items-center gap-2 rounded-[4px] border border-[#CBD5E1] bg-white px-5 text-sm font-medium text-[#1D394B] transition-colors hover:border-[#34637D] hover:text-[#34637D]"
+                    >
+                      <span>{secondaryCta.label}</span>
+                      <ArrowDown className="h-3.5 w-3.5" />
+                    </button>
+                  ) : (
+                    <Link
+                      to={secondaryCta.to || '/contact'}
+                      className="inline-flex h-11 items-center gap-2 rounded-[4px] border border-[#CBD5E1] bg-white px-5 text-sm font-medium text-[#1D394B] transition-colors hover:border-[#34637D] hover:text-[#34637D]"
+                    >
+                      <span>{secondaryCta.label}</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  ))}
+              </div>
+            </Reveal>
           </div>
 
-          {/* Sweeping Slate-Blue + Copper Animated Border Curve Overlay */}
-          <svg
-            viewBox="0 0 1000 1000"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-0 h-full w-full"
-            fill="none"
-          >
-            <motion.path
-              d="M 340,0 C 40,440 -20,820 80,1000"
-              stroke="#366684"
-              strokeWidth="12"
-              vectorEffect="non-scaling-stroke"
-              initial={{ pathLength: 0.15, opacity: 0.5 }}
-              animate={{ pathLength: 1, opacity: 1 }}
-              transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            />
-            {/* Subtle traveling pulse along the steel-blue curve */}
-            <motion.path
-              d="M 340,0 C 40,440 -20,820 80,1000"
-              stroke="#7DD3FC"
-              strokeOpacity="0.35"
-              strokeWidth="3"
-              strokeDasharray="180 900"
-              vectorEffect="non-scaling-stroke"
-              animate={{ strokeDashoffset: [0, -1080] }}
-              transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
-            />
-          </svg>
+          {/* Right Framed Visual Column — fills cell edge-to-edge */}
+          <div className="border-t border-[#E2E8F0] p-0 lg:col-span-5 lg:border-l lg:border-t-0">
+            <Reveal trigger="mount" delay={0.08} className="h-full">
+              <div className="photo-tint-bronze relative h-full min-h-[280px] w-full overflow-hidden">
+                <img
+                  src={encodeURI(imageSrc)}
+                  alt={imageAlt}
+                  className={`h-full w-full object-cover ${objectPosition}`}
+                />
+                {imageLabel && (
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] bg-gradient-to-t from-[#1D120C]/80 via-[#1D120C]/30 to-transparent p-5">
+                    <span className="font-mono text-[10px] tracking-[0.14em] text-white/90 uppercase">
+                      {imageLabel}
+                    </span>
+                  </div>
+                )}
+              </div>
+            </Reveal>
+          </div>
         </div>
       </div>
     </section>

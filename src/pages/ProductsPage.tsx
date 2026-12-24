@@ -15,7 +15,7 @@ export const PRODUCTS_LIST = [
     description:
       'Satellite & drone crop monitoring platform for vegetation health indexing (NDVI), yield forecasting, and land-use analytics.',
     imageSrc: '/assets/Product/p1.png',
-    to: '/services/ai-product-development',
+    to: '/products/agrosense',
   },
   {
     id: 'glancegis',
@@ -25,17 +25,17 @@ export const PRODUCTS_LIST = [
     description:
       'Automated cadastral validation, topology QA checks, and batch spatial database pipelines for engineering teams.',
     imageSrc: '/assets/Product/p2.png',
-    to: '/services/gis-software-and-automation',
+    to: '/products/glancegis',
   },
   {
-    id: 'commerce-billing',
+    id: 'commerce-gst',
     title: 'Commerce & GST Billing Hub',
     category: 'Business Software',
     highlights: ['GST Invoicing', 'Inventory Sync', 'CRM Desk'],
     description:
       'Unified online storefront, real-time inventory control, CRM support desk, and automated GST invoicing suite.',
     imageSrc: '/assets/Product/p3.png',
-    to: '/services/software-development',
+    to: '/products/commerce-gst',
   },
   {
     id: 'medcare',
@@ -45,7 +45,7 @@ export const PRODUCTS_LIST = [
     description:
       'Integrated hospital dashboard, diagnostic lab tracking, outpatient scheduling, and pharmacy billing management software.',
     imageSrc: '/assets/Product/p4.png',
-    to: '/services/software-development',
+    to: '/products/medcare',
   },
 ];
 
@@ -91,7 +91,7 @@ export const ProductsPage: React.FC = () => {
       <section className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-7">
         <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-4 px-6 md:flex-row md:items-center md:px-12 lg:px-24">
           <div className="flex items-center gap-4">
-            <span className="h-6 w-1 bg-[#DB8D53]" />
+            <span className="h-6 w-1 bg-accent-gradient-v" />
             <h2 className="font-display text-lg font-bold text-[#1D394B]">
               Products &amp; Case Studies
             </h2>
@@ -126,7 +126,7 @@ export const ProductsPage: React.FC = () => {
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 lg:grid-cols-12">
           <div className="rail-steel-depth bg-coord-grid-dark px-6 py-16 text-white md:px-12 lg:col-span-4 lg:px-14 lg:py-20">
             <Reveal className="lg:sticky lg:top-28">
-              <div className="h-1 w-14 bg-[#DB8D53]" />
+              <div className="h-1 w-14 bg-accent-gradient" />
               <h2 className="mt-6 font-display text-3xl font-bold leading-tight md:text-4xl">
                 Our products.
               </h2>
@@ -136,7 +136,7 @@ export const ProductsPage: React.FC = () => {
               </p>
               <Link
                 to="/contact"
-                className="mt-8 inline-flex items-center gap-2 rounded-[4px] bg-[#DB8D53] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#C57840]"
+                className="mt-8 inline-flex items-center gap-2 rounded-[4px] bg-[#34637D] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1D394B]"
               >
                 <span>Request a product demo</span>
                 <ArrowUpRight className="h-4 w-4" />
@@ -176,7 +176,7 @@ export const ProductsPage: React.FC = () => {
                     onClick={() => setActiveCategory(category)}
                     className={`rounded-[4px] px-3.5 py-2 text-xs font-semibold transition-colors ${
                       isActive
-                        ? 'bg-[#1D394B] text-white'
+                        ? 'bg-[#34637D] text-white'
                         : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#1D394B] hover:border-[#DB8D53] hover:text-[#DB8D53]'
                     }`}
                   >
@@ -199,21 +199,25 @@ export const ProductsPage: React.FC = () => {
                   >
                     <Link
                       to={product.to}
-                      className="group relative block aspect-[16/9] w-full overflow-hidden border-b border-[#E2E8F0] bg-white"
+                      className="group relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden border-b border-[#E2E8F0] bg-white p-3"
                     >
                       <img
                         src={product.imageSrc}
                         alt={product.title}
                         loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        className="h-full w-full object-contain"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="product-img-dissolve pointer-events-none absolute inset-0"
                       />
                     </Link>
                     <div className="flex flex-1 flex-col justify-between p-6">
                       <div>
-                        <span className="font-mono text-[11px] tracking-[0.12em] text-[#DB8D53] uppercase">
+                        <span className="text-xs font-semibold text-[#DB8D53]">
                           {product.category}
                         </span>
-                        <h3 className="mt-2 font-display text-2xl font-bold text-[#1D394B]">
+                        <h3 className="mt-1.5 font-display text-2xl font-bold text-[#1D394B]">
                           <Link to={product.to} className="transition-colors hover:text-[#366684]">
                             {product.title}
                           </Link>
@@ -270,7 +274,7 @@ export const ProductsPage: React.FC = () => {
                   label="FIG. 01 / POWER LINE POINT CLOUD"
                   className="aspect-[16/10] w-full shadow-lg"
                 />
-                <div className="absolute -bottom-4 left-0 hidden h-1.5 w-28 bg-[#DB8D53] lg:block" />
+                <div className="absolute -bottom-4 left-0 hidden h-1.5 w-28 bg-accent-gradient lg:block" />
               </div>
             </Reveal>
 
@@ -278,7 +282,7 @@ export const ProductsPage: React.FC = () => {
               delay={0.1}
               className="card-static relative z-10 p-8 shadow-[0_20px_48px_-14px_rgba(29,57,75,0.18)] md:p-10 lg:col-start-8 lg:col-end-13 lg:row-start-1"
             >
-              <div className="h-1 w-16 bg-[#DB8D53]" />
+              <div className="h-1 w-16 bg-accent-gradient" />
               <h2 className="mt-5 font-display text-3xl font-bold text-[#1D394B] md:text-4xl">
                 Power line classification
               </h2>
@@ -309,7 +313,7 @@ export const ProductsPage: React.FC = () => {
             </p>
           </Reveal>
 
-          <div className="mt-10 h-1 w-16 bg-[#DB8D53]" />
+          <div className="mt-10 h-1 w-16 bg-accent-gradient" />
 
           <div className="mt-6 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
             <Reveal delay={0.05} className="card-static overflow-hidden bg-[#F8FAFC] lg:col-span-7">

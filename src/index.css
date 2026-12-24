@@ -1,20 +1,191 @@
 @import "tailwindcss";
 
 @theme {
+  /* Mintlify Typography Families */
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
 
+  /* Tecnoglance Steel-Blue & Logo Accent Gradient Theme */
   --color-navy-950: #1d394b;
-  --color-navy-900: #366684;
+  --color-navy-900: #34637d;
   --color-navy-800: #2b536c;
   --color-navy-700: #457b9d;
-  --color-orange-accent: #db8d53;
+  --color-orange-accent: #d78b51;
   --color-orange-hover: #c57840;
   --color-orange-light: #fbf5ef;
   --color-peach-backdrop: #f7ece1;
   --color-slate-surface: #f8fafc;
   --color-border-subtle: #e2e8f0;
+  --tc-accent-gradient: linear-gradient(90deg, #cca23a 0%, #d78b51 52%, #e37468 100%);
+  --tc-accent-gradient-v: linear-gradient(180deg, #cca23a 0%, #d78b51 52%, #e37468 100%);
+}
+
+/* Signature logo top-wing gradient accent (yellow -> amber -> coral) */
+.bg-accent-gradient {
+  background-image: var(--tc-accent-gradient);
+}
+
+.bg-accent-gradient-v {
+  background-image: var(--tc-accent-gradient-v);
+}
+
+.text-accent-gradient {
+  background-image: var(--tc-accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+/* =========================================================
+   CADVEL-INSPIRED 3-COLUMN ARCHITECTURAL NAVBAR
+   ========================================================= */
+.tc-nav-bar {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid rgba(29, 57, 75, 0.1);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.tc-nav-bar.is-scrolled {
+  background-color: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 8px 24px -18px rgba(29, 57, 75, 0.18);
+}
+
+.tc-nav-divider {
+  border-color: rgba(29, 57, 75, 0.1);
+}
+
+html.dark .tc-nav-bar {
+  background-color: rgba(30, 30, 34, 0.9);
+  border-bottom-color: rgba(255, 255, 255, 0.09);
+}
+
+html.dark .tc-nav-bar.is-scrolled {
+  background-color: rgba(34, 34, 38, 0.96);
+  box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.65);
+}
+
+html.dark .tc-nav-divider {
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+.tc-nav-icon-btn {
+  border: 1px solid rgba(29, 57, 75, 0.12);
+  background-color: rgba(248, 250, 252, 0.88);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.tc-nav-icon-btn:hover {
+  border-color: rgba(52, 99, 125, 0.45);
+}
+
+html.dark .tc-nav-icon-btn {
+  border-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(50, 50, 56, 0.75);
+}
+
+html.dark .tc-nav-icon-btn:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.tc-nav-cta-arrow {
+  background-color: #f8fafc;
+  color: #1d394b;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.group:hover .tc-nav-cta-arrow {
+  background-color: #ffffff;
+  color: #34637d;
+}
+
+html.dark .tc-nav-cta-arrow {
+  background-color: #e4e4e7;
+  color: #18181b;
+}
+
+.tc-nav-dropdown {
+  border: 1px solid rgba(29, 57, 75, 0.1);
+  background-color: #ffffff;
+  box-shadow: 0 24px 60px -16px rgba(29, 57, 75, 0.24);
+}
+
+html.dark .tc-nav-dropdown {
+  border-color: rgba(255, 255, 255, 0.1);
+  background-color: #222226;
+  box-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.75);
+}
+
+/* =========================================================
+   MINTLIFY TYPOGRAPHY & HEADING STYLE
+   Uses Inter (with cv02/cv03/cv04/cv11 alternate glyphs)
+   and Geist Mono, matching Mintlify's weights, tight
+   negative tracking, line-heights, and balanced scale.
+   ========================================================= */
+  @layer base {
+  html {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #ffffff;
+    color: #1d394b;
+  }
+
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    text-wrap: balance;
+  }
+}
+
+/* Enforce Mintlify's crisp sizes, medium-semibold weights & tight tracking */
+h1 {
+  font-size: clamp(2.375rem, 4.2vw, 3.5rem) !important; /* 38px -> 56px */
+  line-height: 1.08 !important;
+  letter-spacing: -0.035em !important;
+  font-weight: 600 !important;
+}
+
+h2 {
+  font-size: clamp(1.625rem, 2.7vw, 2.375rem) !important; /* 26px -> 38px */
+  line-height: 1.15 !important;
+  letter-spacing: -0.028em !important;
+  font-weight: 600 !important;
+}
+
+h3 {
+  font-size: 1.1875rem !important; /* 19px */
+  line-height: 1.3 !important;
+  letter-spacing: -0.018em !important;
+  font-weight: 600 !important;
+}
+
+h4 {
+  font-size: 1rem !important; /* 16px */
+  line-height: 1.4 !important;
+  letter-spacing: -0.012em !important;
+  font-weight: 600 !important;
+}
+
+/* Tighter Mintlify monospace technical voice */
+.font-mono {
+  font-family: "Geist Mono", ui-monospace, SFMono-Regular, monospace !important;
+  letter-spacing: -0.01em;
 }
 
 html.lenis,
@@ -34,135 +205,338 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Editorial coordinate grid background utility */
+/* Sharp architectural zero corner-radius aesthetic across the entire site */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+/* Boxy Mintlify buttons (sharp 0px corners) */
+a.rounded-\[4px\],
+a.rounded-\[5px\],
+button.rounded-\[4px\],
+button.rounded-\[5px\] {
+  border-radius: 0 !important;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Outer Architectural Vertical Rails (exact match to hairline grid dividers) */
+.tc-global-rail {
+  border-color: #e2e8f0;
+}
+
+html.dark .tc-global-rail {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Refined Mintlify coordinate & dot grid textures (Steel-Blue tint) */
 .bg-coord-grid {
   background-image:
-    linear-gradient(to right, rgba(54, 102, 132, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(54, 102, 132, 0.045) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(to right, rgba(54, 102, 132, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(54, 102, 132, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 .bg-coord-grid-dark {
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background-size: 48px 48px;
 }
 
 .bg-dot-grid {
   background-image: radial-gradient(rgba(54, 102, 132, 0.14) 1px, transparent 1px);
-  background-size: 16px 16px;
+  background-size: 18px 18px;
 }
 
-/* Human-crafted tactile card & surface depth */
+/* Architectural diagonal hatch divider bands with subtle ambient drift */
+.tc-hatch-dark {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    rgba(255, 255, 255, 0.13) 0px,
+    rgba(255, 255, 255, 0.13) 1px,
+    transparent 1px,
+    transparent 11px
+  );
+}
+
+.tc-hatch-light {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    rgba(29, 57, 75, 0.08) 0px,
+    rgba(29, 57, 75, 0.08) 1px,
+    transparent 1px,
+    transparent 11px
+  );
+}
+
+html.dark .tc-hatch-light {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    rgba(255, 255, 255, 0.075) 0px,
+    rgba(255, 255, 255, 0.075) 1px,
+    transparent 1px,
+    transparent 11px
+  );
+}
+
+@keyframes tc-hatch-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 26px 0;
+  }
+}
+
+.tc-hatch-animated {
+  animation: tc-hatch-drift 9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tc-hatch-animated {
+    animation: none;
+  }
+}
+
+/* Boxy Card Geometry (sharp 0px corners, Blue & Copper Palette) */
 .card-static,
 .card-tactile {
-  border-radius: 6px;
-  border: 1px solid rgba(203, 213, 225, 0.78);
+  border-radius: 0;
+  border: 1px solid rgba(29, 57, 75, 0.09);
   background-color: #ffffff;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 2px 6px -1px rgba(29, 57, 75, 0.05),
-    0 10px 24px -10px rgba(29, 57, 75, 0.08);
+  box-shadow: 0 1px 2px rgba(29, 57, 75, 0.03);
 }
 
 .card-tactile {
   transition:
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.3s ease;
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .card-tactile:hover {
   border-color: rgba(54, 102, 132, 0.45);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 6px 14px -3px rgba(29, 57, 75, 0.08),
-    0 22px 40px -14px rgba(54, 102, 132, 0.18);
+  background-color: #fbfcfd;
+  box-shadow: 0 1px 2px rgba(29, 57, 75, 0.04);
 }
 
-/* Rich tonal gradient for steel-blue editorial rails */
+/* Soft bottom-dissolving fade for Hero Image (white on light, navy on dark) */
+.hero-dissolve-mask {
+  background: linear-gradient(to top, #ffffff 0%, rgba(255, 255, 255, 0) 34%);
+}
+
+/* Warm bronze duotone photo tint (#7C4D34) matching editorial reference */
+.photo-tint-bronze {
+  position: relative;
+  overflow: hidden;
+  background-color: #2b1a12;
+}
+
+.photo-tint-bronze img {
+  filter: grayscale(100%) contrast(1.06) brightness(0.96);
+  transition:
+    filter 0.45s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-tint-bronze::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #7c4d34;
+  mix-blend-mode: color;
+  opacity: 0.92;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.photo-tint-bronze::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(124, 77, 52, 0.16) 0%, rgba(72, 42, 26, 0.42) 100%);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.group:hover .photo-tint-bronze img,
+.photo-tint-bronze:hover img {
+  filter: grayscale(20%) contrast(1.04) brightness(1);
+}
+
+.group:hover .photo-tint-bronze::after,
+.photo-tint-bronze:hover::after {
+  opacity: 0.38;
+}
+
+.group:hover .photo-tint-bronze::before,
+.photo-tint-bronze:hover::before {
+  opacity: 0.22;
+}
+
+html.dark .hero-dissolve-mask {
+  background: linear-gradient(to top, #18181b 0%, rgba(24, 24, 27, 0) 34%);
+}
+
+/* Soft white dissolving edge overlay for fitted product images */
+.product-img-dissolve {
+  background:
+    linear-gradient(to right, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 14%, rgba(255, 255, 255, 0) 88%, rgba(255, 255, 255, 0.65) 100%),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 16%, rgba(255, 255, 255, 0) 84%, rgba(255, 255, 255, 0.75) 100%);
+}
+
+html.dark .product-img-dissolve {
+  background:
+    linear-gradient(to right, rgba(24, 24, 27, 0.58) 0%, rgba(24, 24, 27, 0) 14%, rgba(24, 24, 27, 0) 88%, rgba(24, 24, 27, 0.52) 100%),
+    linear-gradient(to bottom, rgba(24, 24, 27, 0.48) 0%, rgba(24, 24, 27, 0) 16%, rgba(24, 24, 27, 0) 84%, rgba(24, 24, 27, 0.62) 100%);
+}
+
+/* Soft left & right white dissolve fades for Blog focus carousel */
+.blog-dissolve-left {
+  background: linear-gradient(to right, #ffffff 0%, rgba(255, 255, 255, 0.78) 45%, rgba(255, 255, 255, 0) 100%);
+}
+
+.blog-dissolve-right {
+  background: linear-gradient(to left, #ffffff 0%, rgba(255, 255, 255, 0.78) 45%, rgba(255, 255, 255, 0) 100%);
+}
+
+html.dark .blog-dissolve-left {
+  background: linear-gradient(to right, #18181b 0%, rgba(24, 24, 27, 0.78) 45%, rgba(24, 24, 27, 0) 100%);
+}
+
+html.dark .blog-dissolve-right {
+  background: linear-gradient(to left, #18181b 0%, rgba(24, 24, 27, 0.78) 45%, rgba(24, 24, 27, 0) 100%);
+}
+
+/* Rich steel-blue atmospheric editorial rail */
 .rail-steel-depth {
-  background: radial-gradient(circle at 18% 12%, rgba(77, 134, 168, 0.35), transparent 55%),
+  background:
+    radial-gradient(circle at 18% 12%, rgba(77, 134, 168, 0.35), transparent 55%),
     linear-gradient(155deg, #366684 0%, #2a536c 55%, #1e3d50 100%);
 }
 
-/* Warm cotton-paper tonal depth */
+/* Keep every light-mode section background pure white */
+html:not(.dark) .bg-\[\#F8FAFC\],
+html:not(.dark) .bg-\[\#F4F7FA\],
+html:not(.dark) .bg-\[\#F2F6F9\],
+html:not(.dark) .surface-paper-warm {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+}
+
+/* Warm cotton-paper tonal depth (dark mode only) */
 .surface-paper-warm {
-  background: radial-gradient(circle at 80% 15%, rgba(219, 141, 83, 0.06), transparent 48%),
-    linear-gradient(180deg, #faf7f2 0%, #f5f0e8 100%);
+  background: #ffffff;
 }
 
 /* =========================================================
-   DARK MODE (html.dark) — Preserves Brand Navy & Copper Ink
+   DARK MODE (html.dark) — Neutral Dark Gray + Bluish Top Bar
    ========================================================= */
+html.dark,
 html.dark body {
-  background-color: #09131c;
-  color: #e2e8f0;
+  background-color: #121214;
+  color: #e4e4e7;
 }
 
 html.dark .bg-\[\#F8FAFC\] {
-  background-color: #0b1622 !important;
+  background-color: #141416 !important;
 }
 
 html.dark .bg-white {
-  background-color: #10202e !important;
+  background-color: #18181b !important;
 }
 
-html.dark .bg-white\/95 {
-  background-color: rgba(16, 32, 46, 0.94) !important;
+html.dark .bg-white\/95,
+html.dark .bg-white\/90,
+html.dark .bg-white\/75 {
+  background-color: rgba(24, 24, 27, 0.82) !important;
+}
+
+html.dark .bg-\[\#366684\]\/\[0\.11\] {
+  background-color: rgba(140, 194, 224, 0.14) !important;
+}
+
+html.dark .ring-\[\#366684\]\/20 {
+  --tw-ring-color: rgba(140, 194, 224, 0.25) !important;
 }
 
 html.dark .bg-\[\#F2F6F9\],
 html.dark .bg-\[\#F4F7FA\],
 html.dark .bg-\[\#FBF5EF\] {
-  background-color: #15283a !important;
+  background-color: #222226 !important;
 }
 
 html.dark .surface-paper-warm {
-  background: radial-gradient(circle at 80% 15%, rgba(219, 141, 83, 0.08), transparent 48%),
-    linear-gradient(180deg, #10202e 0%, #0b1622 100%) !important;
+  background:
+    radial-gradient(circle at 80% 15%, rgba(215, 139, 81, 0.06), transparent 48%),
+    linear-gradient(180deg, #18181b 0%, #141416 100%) !important;
 }
 
 html.dark .text-\[\#1D394B\] {
-  color: #f1f5f9 !important;
+  color: #f4f4f5 !important;
 }
 
 html.dark .text-\[\#475569\],
 html.dark .text-\[\#526475\],
 html.dark .text-\[\#64748B\] {
-  color: #cbd5e1 !important;
+  color: #a1a1aa !important;
 }
 
 html.dark .border-\[\#E2E8F0\],
 html.dark .border-\[\#CBD5E1\],
-html.dark .border-\[\#E6E2DC\] {
-  border-color: rgba(148, 163, 184, 0.24) !important;
+html.dark .border-\[\#E6E2DC\],
+html.dark .divide-\[\#E2E8F0\] > *,
+html.dark .divide-\[\#CBD5E1\] > *,
+html.dark .divide-\[\#E6E2DC\] > * {
+  border-color: rgba(255, 255, 255, 0.1) !important;
 }
 
 html.dark .card-static,
 html.dark .card-tactile {
-  background-color: #132638 !important;
-  border-color: rgba(148, 163, 184, 0.24) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 6px 18px -6px rgba(0, 0, 0, 0.45);
+  background-color: #1f1f23 !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+  box-shadow: none;
 }
 
 html.dark .card-tactile:hover {
-  border-color: rgba(219, 141, 83, 0.55) !important;
+  background-color: #25252b !important;
+  border-color: rgba(215, 139, 81, 0.42) !important;
+  box-shadow: none !important;
 }
 
 html.dark input,
 html.dark textarea {
-  background-color: #0e1c29 !important;
-  color: #f1f5f9 !important;
-  border-color: rgba(148, 163, 184, 0.3) !important;
+  background-color: #141417 !important;
+  color: #f4f4f5 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
 }
 
-html.dark header img[alt*="Tecnoglance"],
-html.dark footer img[alt*="Tecnoglance"] {
-  filter: brightness(0) invert(1);
+.logo-dark {
+  display: none;
+}
+
+.logo-light {
+  display: block;
+}
+
+html.dark .logo-light {
+  display: none;
+}
+
+html.dark .logo-dark {
+  display: block;
+}
+
+.footer-wordmark-shell {
+  color: rgba(29, 57, 75, 0.1);
+}
+
+html.dark .footer-wordmark-shell {
+  color: rgba(241, 245, 249, 0.1);
 }
 
 /* =========================================================
@@ -217,4 +591,70 @@ html.a11y-reduce-motion *::after {
 
 .animate-tc-marquee:hover {
   animation-play-state: paused;
+}
+
+/* Responsive 3-up Blog Carousel Card Width */
+#insights {
+  --blog-card-w: 100%;
+}
+
+@media (min-width: 768px) {
+  #insights {
+    --blog-card-w: calc((100% - 24px) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  #insights {
+    --blog-card-w: calc((100% - 48px) / 3);
+  }
+}
+
+.blog-3up-card {
+  width: var(--blog-card-w);
+}
+
+@keyframes tc-vertical-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.animate-tc-vertical-marquee {
+  animation: tc-vertical-marquee-scroll 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-tc-vertical-marquee:hover {
+  animation-play-state: paused;
+}
+
+.map-cards-dissolve-top {
+  background: linear-gradient(to bottom, #ffffff 0%, rgba(255, 255, 255, 0.85) 38%, rgba(255, 255, 255, 0) 100%);
+}
+
+.map-cards-dissolve-bottom {
+  background: linear-gradient(to top, #ffffff 0%, rgba(255, 255, 255, 0.85) 38%, rgba(255, 255, 255, 0) 100%);
+}
+
+html.dark .map-cards-dissolve-top {
+  background: linear-gradient(to bottom, #18181b 0%, rgba(24, 24, 27, 0.85) 38%, rgba(24, 24, 27, 0) 100%);
+}
+
+html.dark .map-cards-dissolve-bottom {
+  background: linear-gradient(to top, #18181b 0%, rgba(24, 24, 27, 0.85) 38%, rgba(24, 24, 27, 0) 100%);
+}
+
+@media (min-width: 1024px) {
+  html.has-ruler-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html.has-ruler-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }

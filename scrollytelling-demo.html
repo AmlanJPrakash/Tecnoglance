@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spatial Layers — Scroll-Driven Full-Screen to Inset Animation</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- GSAP + ScrollTrigger from cdnjs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --navy: #1d394b;
+      --steel: #366684;
+      --muted: #526475;
+      --orange: #db8d53;
+      --border: #dce4ec;
+      --radius: 8px;
+      --shadow-final: 0 24px 54px -18px rgba(15, 23, 42, 0.28),
+                      0 8px 20px -10px rgba(29, 57, 75, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    body {
+      background: var(--bg);
+      overflow-x: clip;
+    }
+
+    /* ============================================================
+       HERO / PINNED SECTION (Full-screen -> Two-column inset)
+       ============================================================ */
+    .reveal-section {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .reveal-grid {
+      position: relative;
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 48px 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+      gap: 56px;
+      align-items: center;
+      z-index: 2;
+    }
+
+    /* Left column */
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .stagger-item {
+      will-change: transform, opacity;
+    }
+
+    .accent-line {
+      width: 44px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--orange);
+      margin-bottom: 24px;
+    }
+
+    .heading {
+      font-size: clamp(2rem, 3.6vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.028em;
+      color: var(--navy);
+      max-width: 15ch;
+    }
+
+    .description {
+      margin-top: 20px;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 42ch;
+    }
+
+    /* Segmented tab control */
+    .tabs {
+      margin-top: 32px;
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px;
+      gap: 4px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: #f1f5f9;
+    }
+
+    .tab-btn.active {
+      background: var(--steel);
+      color: #ffffff;
+    }
+
+    /* Outlined layer chips */
+    .chips {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .chip::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--orange);
+      transition: transform 0.2s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--steel);
+    }
+
+    .chip.is-off {
+      opacity: 0.48;
+    }
+
+    .chip.is-off::before {
+      transform: scale(0.75);
+      background: #94a3b8;
+    }
+
+    /* Right-column invisible slot that defines the EXACT final rect */
+    .media-slot {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      position: relative;
+      pointer-events: none;
+    }
+
+    /* Scroll hint shown only at the very top of the full-screen state */
+    .scroll-cue {
+      position: absolute;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(8px);
+      color: #f8fafc;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      pointer-events: none;
+      will-change: opacity, transform;
+    }
+
+    .scroll-cue-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+      animation: cuePulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes cuePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.5; }
+    }
+
+    /* ============================================================
+       ANIMATED MEDIA CARD (Starts 100vw x 100vh -> lands in .media-slot)
+       ============================================================ */
+    .media-card {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0px;
+      overflow: hidden;
+      z-index: 10;
+      background: #10202b;
+      box-shadow: 0 0 0 rgba(15, 23, 42, 0);
+      will-change: transform, width, height, border-radius, box-shadow;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .media-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    /* Slightly graded tint + SVG GIS overlay on the right/after side */
+    .gis-layer {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 0 0 50%);
+      pointer-events: none;
+      will-change: clip-path;
+    }
+
+    .gis-tint {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(22, 101, 52, 0.08),
+        rgba(29, 57, 75, 0.16)
+      );
+      mix-blend-mode: multiply;
+    }
+
+    .gis-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .gis-svg .layer-group {
+      transition: opacity 0.28s ease;
+    }
+
+    .gis-svg .layer-group.hidden {
+      opacity: 0;
+    }
+
+    /* Top corner labels */
+    .corner-badge {
+      position: absolute;
+      top: 16px;
+      z-index: 6;
+      padding: 6px 11px;
+      border-radius: 3px;
+      background: rgba(29, 57, 75, 0.88);
+      color: #f8fafc;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .corner-badge.raw { left: 16px; }
+    .corner-badge.gis { right: 16px; }
+
+    /* Before/After Split Handle */
+    .split-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.92);
+      transform: translateX(-50%);
+      z-index: 5;
+      pointer-events: none;
+      box-shadow: 0 0 12px rgba(15, 23, 42, 0.45);
+    }
+
+    .split-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--orange);
+      border: 2.5px solid #ffffff;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: ew-resize;
+      z-index: 7;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .split-handle:hover {
+      background: #c97c44;
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    .split-handle:active {
+      cursor: grabbing;
+      transform: translate(-50%, -50%) scale(0.98);
+    }
+
+    .split-handle svg {
+      width: 20px;
+      height: 20px;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       SECOND PINNED SCROLLYTELLING SECTION (Pipeline Walkthrough)
+       ============================================================ */
+    .story-section {
+      position: relative;
+      background: #0f2230;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .story-inner {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 64px 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 64px;
+      align-items: center;
+    }
+
+    .story-progress {
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.14);
+      margin-bottom: 32px;
+      overflow: hidden;
+    }
+
+    .story-progress-bar {
+      width: 100%;
+      height: 100%;
+      background: var(--orange);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    .story-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .story-step {
+      border-left: 2px solid rgba(255, 255, 255, 0.18);
+      padding-left: 22px;
+      opacity: 0.35;
+      transition: opacity 0.25s ease, border-color 0.25s ease;
+    }
+
+    .story-step.is-active {
+      opacity: 1;
+      border-left-color: var(--orange);
+    }
+
+    .story-step-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: var(--orange);
+      margin-bottom: 6px;
+    }
+
+    .story-step h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .story-step p {
+      color: rgba(226, 232, 240, 0.78);
+      line-height: 1.6;
+      font-size: 0.95rem;
+      max-width: 44ch;
+    }
+
+    .story-visual {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #162e40;
+      box-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.6);
+    }
+
+    .story-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.06);
+      will-change: opacity, transform;
+    }
+
+    .story-slide:first-child {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .story-caption {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      z-index: 4;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 8px 14px;
+      border-radius: 5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: #f8fafc;
+    }
+
+    /* ============================================================
+       VERIFY UNPIN SECTION
+       ============================================================ */
+    .next-section {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 120px 32px;
+      text-align: center;
+    }
+
+    .next-section h2 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.025em;
+    }
+
+    .next-section p {
+      margin: 16px auto 0;
+      max-width: 52ch;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       RESPONSIVE (<768px: stack columns, image on top, text below)
+       ============================================================ */
+    @media (max-width: 767px) {
+      .reveal-section {
+        align-items: flex-start;
+      }
+
+      .reveal-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 24px 20px 36px;
+        /* Put image slot ABOVE the text on mobile */
+        display: flex;
+        flex-direction: column-reverse;
+      }
+
+      .media-slot {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+      }
+
+      .left-col {
+        width: 100%;
+      }
+
+      .tabs {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .tab-btn {
+        flex: 1;
+        padding: 9px 6px;
+        font-size: 0.78rem;
+      }
+
+      .story-inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 40px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       SECTION 1: PINNED FULL-SCREEN TO INSET REVEAL
+       ============================================================ -->
+  <section class="reveal-section" id="revealSection">
+    <div class="reveal-grid">
+      <!-- LEFT COLUMN (Starts hidden: opacity 0, x: -60) -->
+      <div class="left-col">
+        <div class="accent-line stagger-item"></div>
+
+        <h1 class="heading stagger-item">
+          Turn raw aerial capture into actionable spatial layers.
+        </h1>
+
+        <p class="description stagger-item">
+          Drag the handle or switch views to compare raw drone imagery
+          against digitized GIS parcels and corridors.
+        </p>
+
+        <div class="tabs stagger-item" role="tablist" aria-label="View mode">
+          <button class="tab-btn" type="button" data-view="raw" role="tab" aria-selected="false">
+            Raw Capture
+          </button>
+          <button class="tab-btn active" type="button" data-view="split" role="tab" aria-selected="true">
+            Split View
+          </button>
+          <button class="tab-btn" type="button" data-view="gis" role="tab" aria-selected="false">
+            GIS Layers
+          </button>
+        </div>
+
+        <div class="chips stagger-item" aria-label="Toggle GIS overlay layers">
+          <button class="chip" type="button" data-layer="parcels" aria-pressed="true">
+            Parcels
+          </button>
+          <button class="chip" type="button" data-layer="corridors" aria-pressed="true">
+            Corridors
+          </button>
+          <button class="chip" type="button" data-layer="contours" aria-pressed="true">
+            Contours
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN TARGET SLOT (defines the exact final bounding rect) -->
+      <div class="media-slot" id="mediaSlot" aria-hidden="true"></div>
+    </div>
+
+    <!-- ANIMATED IMAGE CARD (starts 100vw x 100vh, shrinks into #mediaSlot) -->
+    <div class="media-card" id="mediaCard">
+      <!-- Base RAW Aerial Drone Image (Unsplash placeholder) -->
+      <img
+        class="media-img"
+        src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85"
+        alt="Aerial drone view of rural terrain and waterways"
+        draggable="false"
+      />
+
+      <!-- Clipped GIS OVERLAY Side -->
+      <div class="gis-layer" id="gisLayer">
+        <img
+          class="media-img"
+          src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85"
+          alt=""
+          style="filter: contrast(1.06) saturate(1.12);"
+          draggable="false"
+        />
+        <div class="gis-tint"></div>
+
+        <!-- Vector GIS Overlay SVG -->
+        <svg class="gis-svg" viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <!-- Contours -->
+          <g class="layer-group" id="layer-contours" fill="none" stroke="rgba(167, 243, 208, 0.55)" stroke-width="1.5">
+            <path d="M580 120 C 720 70, 890 190, 1220 110" />
+            <path d="M560 210 C 710 160, 880 290, 1220 220" />
+            <path d="M550 315 C 740 265, 920 390, 1220 325" />
+            <path d="M570 430 C 760 390, 940 500, 1220 445" />
+            <path d="M580 545 C 760 510, 960 620, 1220 570" />
+          </g>
+
+          <!-- Corridors -->
+          <g class="layer-group" id="layer-corridors" fill="none" stroke="#93c5fd" stroke-width="3" stroke-dasharray="10 10">
+            <path d="M580 355 L1185 332" />
+            <path d="M620 485 C 740 510, 830 575, 965 690" />
+          </g>
+
+          <!-- Parcels -->
+          <g class="layer-group" id="layer-parcels">
+            <polygon points="628,82 885,82 895,235 612,248" fill="rgba(74, 222, 128, 0.14)" stroke="#6ee7b7" stroke-width="2.5" />
+            <polygon points="920,76 1165,78 1152,232 910,235" fill="rgba(74, 222, 128, 0.14)" stroke="#6ee7b7" stroke-width="2.5" />
+            <polygon points="736,396 938,408 928,572 722,554" fill="rgba(74, 222, 128, 0.16)" stroke="#6ee7b7" stroke-width="2.5" />
+            <polygon points="962,412 1170,418 1155,588 952,578" fill="rgba(74, 222, 128, 0.14)" stroke="#6ee7b7" stroke-width="2.5" />
+            <!-- Highlighted focal parcel -->
+            <polygon points="642,418 712,412 722,492 652,498" fill="rgba(219, 141, 83, 0.38)" stroke="#f5b17c" stroke-width="2.5" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Corner Badges -->
+      <span class="corner-badge raw">RAW</span>
+      <span class="corner-badge gis">GIS OVERLAY</span>
+
+      <!-- Draggable Split Line & Handle -->
+      <div class="split-line" id="splitLine"></div>
+      <button
+        type="button"
+        class="split-handle"
+        id="splitHandle"
+        aria-label="Drag to compare Raw Capture and GIS Overlay"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 7l-5 5 5 5" />
+          <path d="M16 7l5 5-5 5" />
+          <path d="M3 12h18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Subtle scroll cue that fades away as soon as scrolling begins -->
+    <div class="scroll-cue" id="scrollCue">
+      <span class="scroll-cue-dot"></span>
+      <span>Scroll to inspect layers</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 2: ADDITIONAL PINNED SCROLLYTELLING WALKTHROUGH
+       ============================================================ -->
+  <section class="story-section" id="storySection">
+    <div class="story-inner">
+      <div>
+        <div class="story-progress">
+          <div class="story-progress-bar" id="storyProgressBar"></div>
+        </div>
+
+        <div class="story-steps">
+          <article class="story-step is-active" data-step="0">
+            <div class="story-step-num">01 / CAPTURE</div>
+            <h3>High-resolution aerial &amp; LiDAR flights</h3>
+            <p>Orthorectified imagery and dense point clouds captured across terrain, utilities, and urban corridors with sub-decimeter accuracy.</p>
+          </article>
+
+          <article class="story-step" data-step="1">
+            <div class="story-step-num">02 / CLASSIFY</div>
+            <h3>Digitized parcels, corridors &amp; contours</h3>
+            <p>Vector extraction, roof-line digitization, elevation contours, and topology QA validated against strict client schemas.</p>
+          </article>
+
+          <article class="story-step" data-step="2">
+            <div class="story-step-num">03 / DELIVER</div>
+            <h3>Production-ready spatial layers</h3>
+            <p>Exported cleanly as GeoJSON, Shapefile, DXF/DWG, or LAS/LAZ — ready for ArcGIS, QGIS, Revit, and engineering dashboards.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="story-visual">
+        <img
+          class="story-slide"
+          src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=1200&q=80"
+          alt="Drone aerial capture over landscape"
+        />
+        <img
+          class="story-slide"
+          src="https://images.unsplash.com/photo-1524661135-423995f2220b?auto=format&fit=crop&w=1200&q=80"
+          alt="Topographic map classification"
+        />
+        <img
+          class="story-slide"
+          src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80"
+          alt="Finished urban spatial model"
+        />
+        <div class="story-caption" id="storyCaption">01 · Raw Orthomosaic &amp; Flight Path</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 3: NORMAL SECTION BELOW (verifies unpin works)
+       ============================================================ -->
+  <section class="next-section">
+    <h2>Unpinned cleanly — normal scrolling resumes.</h2>
+    <p>
+      Both pinned scrollytelling sequences release smoothly once their scrubbed
+      ScrollTrigger timelines finish. Scroll back up at any time to reverse the
+      animations seamlessly.
+    </p>
+  </section>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      gsap.registerPlugin(ScrollTrigger);
+
+      const section = document.getElementById("revealSection");
+      const slot = document.getElementById("mediaSlot");
+      const card = document.getElementById("mediaCard");
+      const scrollCue = document.getElementById("scrollCue");
+      const staggerItems = gsap.utils.toArray(".stagger-item");
+
+      /* ----------------------------------------------------------
+         1. FULL-SCREEN -> INSET SCROLL-DRIVEN TIMELINE
+            - Tweak scroll distance via `END_DISTANCE` (e.g. "+=150%" or "+=200%")
+            - Tweak start/end trigger values below
+            - Tweak per-element easing inside the timeline (`power2.out`, `power3.out`, etc.)
+         ---------------------------------------------------------- */
+      const END_DISTANCE = "+=150%"; // <-- Tweak total pinned scroll distance here
+      let revealTl = null;
+
+      function getTargetRect() {
+        const sRect = section.getBoundingClientRect();
+        const tRect = slot.getBoundingClientRect();
+        return {
+          x: tRect.left - sRect.left,
+          y: tRect.top - sRect.top,
+          width: tRect.width,
+          height: tRect.height,
+        };
+      }
+
+      function buildRevealTimeline() {
+        // Kill previous timeline + trigger cleanly on resize
+        if (revealTl) {
+          if (revealTl.scrollTrigger) revealTl.scrollTrigger.kill();
+          revealTl.kill();
+        }
+
+        // Measure the exact final grid slot rect relative to the section
+        const target = getTargetRect();
+
+        // Reset starting state: full-viewport card & hidden left column
+        gsap.set(card, {
+          x: 0,
+          y: 0,
+          width: window.innerWidth,
+          height: window.innerHeight,
+          borderRadius: "0px",
+          boxShadow: "0 0 0 rgba(15, 23, 42, 0)",
+        });
+
+        gsap.set(staggerItems, {
+          opacity: 0,
+          x: -60,
+        });
+
+        gsap.set(scrollCue, { opacity: 1, y: 0 });
+
+        // Master scrubbed timeline (use ease: "none" on scrubbed timelines)
+        revealTl = gsap.timeline({
+          defaults: { ease: "none" }, // <-- Scrubbed timeline stays linear
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",          // <-- Tweak start trigger here
+            end: END_DISTANCE,         // <-- Tweak end / scroll length here
+            pin: true,
+            scrub: 1,                  // <-- Smooth scrub lag in seconds (try 0.5–1.5)
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        // Fade out scroll cue immediately (0% -> 12%)
+        revealTl.to(
+          scrollCue,
+          { opacity: 0, y: 12, duration: 0.12, ease: "power1.out" },
+          0
+        );
+
+        // Shrink full-screen card smoothly to the exact grid slot (0% -> 100%)
+        revealTl.to(
+          card,
+          {
+            x: target.x,
+            y: target.y,
+            width: target.width,
+            height: target.height,
+            borderRadius: "8px",
+            boxShadow:
+              "0 24px 54px -18px rgba(15, 23, 42, 0.28), 0 8px 20px -10px rgba(29, 57, 75, 0.14)",
+            duration: 1,
+            ease: "power2.inOut", // <-- Tweak card motion easing here
+          },
+          0
+        );
+
+        // Stagger left-column content starting at ~40% of scroll progress
+        revealTl.to(
+          staggerItems,
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.42,
+            stagger: 0.08,         // <-- Tweak stagger delay between elements
+            ease: "power2.out",    // <-- Per-element easing inside timeline
+          },
+          0.4                      // <-- Starts at 40% scroll progress
+        );
+      }
+
+      buildRevealTimeline();
+
+      // Debounced resize rebuild so card always lands on the exact slot rect
+      let resizeTimer;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          buildRevealTimeline();
+          ScrollTrigger.refresh();
+        }, 160);
+      });
+
+      /* ----------------------------------------------------------
+         2. INTERACTIVE BEFORE / AFTER SPLIT SLIDER + TABS + CHIPS
+         ---------------------------------------------------------- */
+      const gisLayer = document.getElementById("gisLayer");
+      const splitLine = document.getElementById("splitLine");
+      const splitHandle = document.getElementById("splitHandle");
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const chips = document.querySelectorAll(".chip");
+
+      let currentPct = 50;
+      let isDragging = false;
+
+      function setSplit(pct, animate = false) {
+        currentPct = Math.max(0, Math.min(100, pct));
+        if (animate) {
+          gsap.to(gisLayer, {
+            clipPath: `inset(0 0 0 ${currentPct}%)`,
+            duration: 0.35,
+            ease: "power2.out",
+          });
+          gsap.to([splitLine, splitHandle], {
+            left: `${currentPct}%`,
+            duration: 0.35,
+            ease: "power2.out",
+          });
+        } else {
+          gisLayer.style.clipPath = `inset(0 0 0 ${currentPct}%)`;
+          splitLine.style.left = `${currentPct}%`;
+          splitHandle.style.left = `${currentPct}%`;
+        }
+      }
+
+      function updateFromClientX(clientX) {
+        const rect = card.getBoundingClientRect();
+        const pct = ((clientX - rect.left) / rect.width) * 100;
+        setSplit(pct, false);
+
+        // Sync active tab when dragged near edges
+        tabBtns.forEach((btn) => {
+          const v = btn.dataset.view;
+          const isActive =
+            (pct >= 92 && v === "raw") ||
+            (pct <= 8 && v === "gis") ||
+            (pct > 8 && pct < 92 && v === "split");
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-selected", String(isActive));
+        });
+      }
+
+      splitHandle.addEventListener("pointerdown", (e) => {
+        isDragging = true;
+        splitHandle.setPointerCapture(e.pointerId);
+      });
+
+      card.addEventListener("pointerdown", (e) => {
+        if (e.target === splitHandle || e.target.closest(".split-handle")) return;
+        isDragging = true;
+        updateFromClientX(e.clientX);
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!isDragging) return;
+        updateFromClientX(e.clientX);
+      });
+
+      window.addEventListener("pointerup", () => {
+        isDragging = false;
+      });
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+          const view = btn.dataset.view;
+          if (view === "raw") setSplit(100, true);
+          if (view === "split") setSplit(50, true);
+          if (view === "gis") setSplit(0, true);
+        });
+      });
+
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const layerName = chip.dataset.layer;
+          const group = document.getElementById(`layer-${layerName}`);
+          const turningOff = !chip.classList.contains("is-off");
+          chip.classList.toggle("is-off", turningOff);
+          chip.setAttribute("aria-pressed", String(!turningOff));
+          if (group) group.classList.toggle("hidden", turningOff);
+        });
+      });
+
+      /* ----------------------------------------------------------
+         3. SECOND PINNED SCROLLYTELLING WALKTHROUGH
+            - Tweak `end: "+=220%"` to adjust pacing between steps
+         ---------------------------------------------------------- */
+      const storySection = document.getElementById("storySection");
+      const storySteps = gsap.utils.toArray(".story-step");
+      const storySlides = gsap.utils.toArray(".story-slide");
+      const storyBar = document.getElementById("storyProgressBar");
+      const storyCaption = document.getElementById("storyCaption");
+      const captions = [
+        "01 · Raw Orthomosaic & Flight Path",
+        "02 · Digitized Parcels & Contours",
+        "03 · Production-Ready GIS & CAD Output",
+      ];
+
+      let activeStoryIdx = 0;
+
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: storySection,
+          start: "top top",
+          end: "+=220%",   // <-- Tweak scrollytelling pinned duration here
+          pin: true,
+          scrub: 0.8,
+          onUpdate: (self) => {
+            const p = self.progress;
+            gsap.set(storyBar, { scaleX: p });
+
+            const nextIdx = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
+            if (nextIdx !== activeStoryIdx) {
+              activeStoryIdx = nextIdx;
+              storySteps.forEach((el, i) =>
+                el.classList.toggle("is-active", i === nextIdx)
+              );
+              storySlides.forEach((img, i) => {
+                gsap.to(img, {
+                  opacity: i === nextIdx ? 1 : 0,
+                  scale: i === nextIdx ? 1 : 1.06,
+                  duration: 0.45,
+                  ease: "power2.out",
+                  overwrite: "auto",
+                });
+              });
+              storyCaption.textContent = captions[nextIdx];
+            }
+          },
+        },
+      });
+    });
+  </script>
+</body>
+</html>

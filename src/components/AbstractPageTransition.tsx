@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
+import AnimatedContent from './AnimatedContent';
 
 /**
  * Minimal, smooth page-opening transition:
@@ -27,7 +28,7 @@ export const PageOpeningCurtain: React.FC = () => {
         >
           <div className="h-[2px] w-16 overflow-hidden bg-[#E2E8F0]">
             <motion.div
-              className="h-full w-full origin-left bg-[#DB8D53]"
+              className="h-full w-full origin-left bg-accent-gradient"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.32, ease: 'easeOut' }}
@@ -59,23 +60,39 @@ interface RevealProps {
   className?: string;
   delay?: number;
   y?: number;
+  stagger?: number;
+  distance?: number;
+  direction?: 'vertical' | 'horizontal';
+  blur?: number;
+  trigger?: 'scroll' | 'mount';
 }
 
 export const Reveal: React.FC<RevealProps> = ({
   children,
   className = '',
   delay = 0,
-  y = 20,
+  y = 28,
+  stagger = 0,
+  distance,
+  direction = 'vertical',
+  blur = 0,
+  trigger = 'scroll',
 }) => (
-  <motion.div
+  <AnimatedContent
     className={className}
-    initial={{ opacity: 0, y }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, amount: 0.12 }}
-    transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+    distance={distance ?? y}
+    direction={direction}
+    duration={0.75}
+    ease="power3.out"
+    delay={delay}
+    stagger={stagger}
+    blur={blur}
+    trigger={trigger}
+    threshold={0.1}
+    once
   >
     {children}
-  </motion.div>
+  </AnimatedContent>
 );
 
 export type VisualMotif =
@@ -112,7 +129,7 @@ export const AbstractVisual: React.FC<{
 }) => {
   return (
     <div
-      className={`group relative overflow-hidden bg-gradient-to-br from-[#366684] via-[#284D65] to-[#1D394B] ${className}`}
+      className={`photo-tint-bronze group relative overflow-hidden ${className}`}
     >
       {imageSrc ? (
         <>
@@ -141,7 +158,7 @@ export const AbstractVisual: React.FC<{
               className={`h-full w-full object-cover ${objectPosition} transition-transform duration-700 group-hover:scale-[1.03]`}
             />
           )}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1D394B]/55 via-transparent to-transparent" />
+          <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-[#24150D]/45 via-transparent to-transparent" />
         </>
       ) : (
         <div className="bg-coord-grid-dark h-full w-full" />

@@ -4,6 +4,7 @@ import { ArrowUpRight, ExternalLink, X } from 'lucide-react';
 import { Reveal } from '../components/AbstractPageTransition';
 import { InnerPageHero } from '../components/InnerPageHero';
 import { ContactBanner } from '../components/ContactBanner';
+import { HatchBand } from '../components/HatchBand';
 import { BLOG_POSTS, type BlogCategory, type BlogPost } from '../data/blogData';
 
 const CATEGORIES: BlogCategory[] = [
@@ -57,7 +58,7 @@ export const BlogPage: React.FC = () => {
                   onClick={() => setSelectedCategory(category)}
                   className={`rounded-[4px] border px-4 py-2 text-xs font-semibold transition-colors ${
                     active
-                      ? 'border-[#366684] bg-[#366684] text-white'
+                      ? 'border-[#34637D] bg-[#34637D] text-white'
                       : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#366684] hover:text-[#1D394B]'
                   }`}
                 >
@@ -98,7 +99,7 @@ export const BlogPage: React.FC = () => {
                 delay={0.08}
                 className="card-tactile relative z-10 p-8 shadow-[0_20px_48px_-14px_rgba(29,57,75,0.16)] md:p-10 lg:col-span-6 lg:-ml-12"
               >
-                <div className="h-1 w-14 bg-[#DB8D53]" />
+                <div className="h-1 w-14 bg-accent-gradient" />
                 <div className="mt-5 flex items-center gap-3 font-mono text-xs text-[#64748B]">
                   <span className="text-[#DB8D53]">{featuredPost.category}</span>
                   <span>·</span>
@@ -116,7 +117,7 @@ export const BlogPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setActivePost(featuredPost)}
-                    className="inline-flex items-center gap-2 rounded-[4px] bg-[#366684] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#DB8D53]"
+                    className="inline-flex items-center gap-2 rounded-[4px] bg-[#34637D] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1D394B]"
                   >
                     <span>Read article</span>
                     <ArrowUpRight className="h-4 w-4" />
@@ -137,13 +138,15 @@ export const BlogPage: React.FC = () => {
         </section>
       )}
 
+      <HatchBand variant="light" heightClassName="h-9 md:h-11" />
+
       {/* Blog & LinkedIn Posts Grid — 3 to 4 columns side by side */}
       <section id="blog-feed" className="border-t border-[#E2E8F0] bg-[#F8FAFC] py-16">
         <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-24">
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {filteredPosts.map((post, idx) => (
               <Reveal key={post.id} delay={idx * 0.05}>
-                <article className="card-tactile group flex h-full flex-col overflow-hidden hover:-translate-y-1">
+                <article className="card-tactile group flex h-full flex-col overflow-hidden">
                   <div className="overflow-hidden border-b border-[#E2E8F0] bg-[#F4F7FA]">
                     <img
                       src={encodeURI(post.imageSrc)}
@@ -243,7 +246,7 @@ export const BlogPage: React.FC = () => {
                   href={activePost.linkedinUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-[4px] bg-[#366684] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#DB8D53]"
+                  className="inline-flex items-center gap-2 rounded-[4px] bg-[#34637D] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1D394B]"
                 >
                   <span>Open on LinkedIn</span>
                   <ExternalLink className="h-4 w-4" />

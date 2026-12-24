@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
+import TechText from './TechText';
 
 const SOCIAL_LINKS = [
   {
@@ -46,16 +47,21 @@ export const Footer: React.FC = () => {
 
   return (
     <>
-      <footer className="surface-paper-warm border-t border-[#E6E2DC] text-[#1D394B] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
-        <div className="mx-auto max-w-[1440px] px-6 py-16 md:px-12 lg:px-24">
-          <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
+      <footer className="border-t border-[#E2E8F0] bg-white text-[#1D394B]">
+        <div className="mx-auto max-w-[1440px] border-x border-[#E2E8F0]">
+          <div className="grid grid-cols-1 divide-y divide-[#E2E8F0] md:grid-cols-2 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
             {/* Brand & Description */}
-            <div className="lg:col-span-4">
+            <div className="px-6 py-12 md:px-10 lg:col-span-4 lg:py-16">
               <Link to="/" className="inline-flex items-center">
                 <img
-                  src="/assets/tecnoglance-logo.png"
-                  alt="Tecnoglance — Geospatial | Engineering | Digital Operations"
-                  className="h-9 w-auto object-contain"
+                  src="/assets/logo-light.png"
+                  alt="Tecnoglance"
+                  className="logo-light h-8 w-auto object-contain"
+                />
+                <img
+                  src="/assets/logo-dark.png"
+                  alt="Tecnoglance"
+                  className="logo-dark h-8 w-auto object-contain"
                 />
               </Link>
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#526475]">
@@ -83,7 +89,7 @@ export const Footer: React.FC = () => {
             </div>
 
             {/* Company */}
-            <div className="lg:col-span-2">
+            <div className="px-6 py-12 md:px-10 lg:col-span-2 lg:py-16">
               <h3 className="text-sm font-bold text-[#1D394B]">Company</h3>
               <ul className="mt-4 space-y-2.5 text-sm text-[#526475]">
                 <li>
@@ -102,6 +108,11 @@ export const Footer: React.FC = () => {
                   </Link>
                 </li>
                 <li>
+                  <Link to="/media" className="transition-colors hover:text-[#DB8D53]">
+                    Media
+                  </Link>
+                </li>
+                <li>
                   <Link to="/careers" className="transition-colors hover:text-[#DB8D53]">
                     Careers
                   </Link>
@@ -115,7 +126,7 @@ export const Footer: React.FC = () => {
             </div>
 
             {/* Key services */}
-            <div className="lg:col-span-3">
+            <div className="px-6 py-12 md:px-10 lg:col-span-3 lg:py-16">
               <h3 className="text-sm font-bold text-[#1D394B]">Key services</h3>
               <ul className="mt-4 space-y-2.5 text-sm text-[#526475]">
                 <li>
@@ -186,7 +197,7 @@ export const Footer: React.FC = () => {
             </div>
 
             {/* Contact */}
-            <div className="lg:col-span-3">
+            <div className="px-6 py-12 md:px-10 lg:col-span-3 lg:py-16">
               <h3 className="text-sm font-bold text-[#1D394B]">Contact</h3>
               <ul className="mt-4 space-y-2.5 text-sm text-[#526475]">
                 <li>E-51 Infocity, Patia</li>
@@ -208,7 +219,7 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#E6E2DC] pt-7 text-xs text-[#64748B] sm:flex-row sm:items-center">
+          <div className="flex flex-col items-start justify-between gap-4 border-t border-[#E2E8F0] px-6 py-6 text-xs text-[#64748B] sm:flex-row sm:items-center md:px-10">
             <p>© Tecnoglance Consulting Pvt. Ltd. All rights reserved.</p>
             <div className="flex items-center gap-6">
               <button
@@ -228,6 +239,34 @@ export const Footer: React.FC = () => {
             </div>
           </div>
         </div>
+
+        {/* Full-Width Interactive Footer Wordmark */}
+        <div className="footer-wordmark-shell w-full overflow-hidden border-t border-[#E2E8F0] px-4 pb-2 pt-4 md:px-10">
+          <div className="mx-auto h-[130px] max-w-[1440px] sm:h-[180px] md:h-[230px] lg:h-[260px]">
+            <TechText
+              text="Tecnoglance"
+              fontFamily="'Inter', system-ui, sans-serif"
+              fontWeight={600}
+              fontSize={220}
+              letterSpacing={-0.05}
+              align="center"
+              color="currentColor"
+              accentColor="#DB8D53"
+              reveal="letter"
+              dashLength={4}
+              dashGap={2}
+              strokeWidth={1.5}
+              specks={15}
+              intro="none"
+              introDuration={2}
+              clickKick
+              draggable
+              selection
+              labels
+              guides={false}
+            />
+          </div>
+        </div>
       </footer>
 
       {legalModal && (
@@ -236,7 +275,7 @@ export const Footer: React.FC = () => {
           onClick={() => setLegalModal(null)}
         >
           <div
-            className="relative w-full max-w-lg rounded-[6px] border border-[#E2E8F0] bg-white p-8 text-[#1D394B] shadow-2xl"
+            className="relative w-full max-w-lg rounded-[4px] border border-[#E2E8F0] bg-white p-8 text-[#1D394B] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -247,7 +286,7 @@ export const Footer: React.FC = () => {
             >
               <X className="h-5 w-5" />
             </button>
-            <p className="font-mono text-xs tracking-[0.14em] text-[#DB8D53] uppercase">
+            <p className="text-xs font-semibold text-[#DB8D53]">
               Tecnoglance Consulting Pvt. Ltd.
             </p>
             <h3 className="mt-2 font-display text-2xl font-bold">

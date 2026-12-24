@@ -1,6 +1,10 @@
 import React, { createContext, useContext, useEffect, useRef } from 'react';
 import Lenis from 'lenis';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLocation } from 'react-router-dom';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface SmoothScrollContextValue {
   scrollToId: (id: string, offset?: number) => void;
@@ -27,6 +31,7 @@ export const SmoothScrollProvider: React.FC<{ children: React.ReactNode }> = ({ 
     });
 
     lenisRef.current = lenis;
+    lenis.on('scroll', ScrollTrigger.update);
 
     let rafId = 0;
     function raf(time: number) {
@@ -37,6 +42,7 @@ export const SmoothScrollProvider: React.FC<{ children: React.ReactNode }> = ({ 
 
     return () => {
       cancelAnimationFrame(rafId);
+      lenis.off('scroll', ScrollTrigger.update);
       lenis.destroy();
       lenisRef.current = null;
     };
@@ -61,6 +67,11 @@ export const SmoothScrollProvider: React.FC<{ children: React.ReactNode }> = ({ 
     } else {
       window.scrollTo(0, 0);
     }
+
+    const refreshTimer = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 120);
+    return () => window.clearTimeout(refreshTimer);
   }, [pathname, hash]);
 
   const scrollToId = (id: string, offset = -96) => {

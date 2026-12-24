@@ -106,12 +106,12 @@ export const AccessibilityWidget: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+    <div className="fixed bottom-6 left-6 z-50 flex flex-col items-start">
       {open && (
         <div
           role="dialog"
           aria-label="Accessibility and display tools"
-          className="mb-3 w-[310px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-[6px] border border-[#CBD5E1] bg-white shadow-[0_20px_48px_-12px_rgba(29,57,75,0.28)]"
+          className="mb-3 w-[310px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-[4px] border border-[#CBD5E1] bg-white shadow-[0_20px_48px_-12px_rgba(29,57,75,0.28)]"
         >
           {/* Header */}
           <div className="rail-steel-depth flex items-center justify-between px-4 py-3 text-white">
@@ -141,7 +141,7 @@ export const AccessibilityWidget: React.FC = () => {
                   onClick={() => update({ dark: false })}
                   className={`flex items-center justify-center gap-1.5 rounded-[4px] border px-3 py-2 text-xs font-semibold transition-colors ${
                     !state.dark
-                      ? 'border-[#1D394B] bg-[#1D394B] text-white'
+                      ? 'border-[#34637D] bg-[#34637D] text-white'
                       : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#1D394B] hover:border-[#DB8D53]'
                   }`}
                 >
@@ -255,7 +255,7 @@ export const AccessibilityWidget: React.FC = () => {
         onClick={() => setOpen((v) => !v)}
         aria-label="Open accessibility tools"
         aria-expanded={open}
-        className="flex items-center gap-2 rounded-[4px] bg-[#1D394B] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#DB8D53]"
+        className="flex items-center gap-2 rounded-[4px] bg-[#34637D] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#1D394B]"
       >
         <Accessibility className="h-4 w-4" />
         <span>Accessibility</span>

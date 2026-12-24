@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight, CheckCircle2, Upload } from 'lucide-react';
 import { AbstractVisual, Reveal } from '../components/AbstractPageTransition';
 import { InnerPageHero } from '../components/InnerPageHero';
 import { useSmoothScroll } from '../components/SmoothScrollProvider';
+import { HatchBand } from '../components/HatchBand';
 
 export const CareersPage: React.FC = () => {
   const { scrollToId } = useSmoothScroll();
@@ -50,7 +51,7 @@ export const CareersPage: React.FC = () => {
       <section className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-7">
         <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-4 px-6 md:flex-row md:items-center md:px-12 lg:px-24">
           <div className="flex items-center gap-4">
-            <span className="h-6 w-1 bg-[#DB8D53]" />
+            <span className="h-6 w-1 bg-accent-gradient-v" />
             <h2 className="font-display text-lg font-bold text-[#1D394B]">Explore the page</h2>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -79,7 +80,7 @@ export const CareersPage: React.FC = () => {
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 lg:grid-cols-12">
           <div className="rail-steel-depth bg-coord-grid-dark px-6 py-16 text-white md:px-12 lg:col-span-5 lg:px-14 lg:py-20">
             <Reveal>
-              <div className="h-1 w-14 bg-[#DB8D53]" />
+              <div className="h-1 w-14 bg-accent-gradient" />
               <h2 className="mt-6 font-display text-3xl font-bold leading-tight md:text-4xl">
                 Grow your skills with us.
               </h2>
@@ -99,8 +100,8 @@ export const CareersPage: React.FC = () => {
             </Reveal>
           </div>
 
-          <div id="openings" className="px-6 py-16 md:px-12 lg:col-span-7 lg:px-14 lg:py-20">
-            <Reveal>
+          <div id="openings" className="flex flex-col justify-center px-0 py-16 lg:col-span-7 lg:py-20">
+            <Reveal className="px-6 md:px-12 lg:px-14">
               <h2 className="font-display text-3xl font-bold text-[#1D394B] md:text-4xl">
                 Current openings
               </h2>
@@ -109,7 +110,7 @@ export const CareersPage: React.FC = () => {
               </p>
             </Reveal>
 
-            <div className="mt-8 space-y-5">
+            <div className="mt-8 divide-y divide-[#E2E8F0] border-y border-[#E2E8F0]">
               {[
                 { role: 'LiDAR Engineer', location: 'Bhubaneswar, Odisha' },
                 { role: 'GIS Analyst', location: 'Bhubaneswar, Odisha' },
@@ -117,9 +118,7 @@ export const CareersPage: React.FC = () => {
                 <Reveal
                   key={item.role}
                   delay={idx * 0.08}
-                  className={`flex flex-col justify-between gap-5 border border-[#E2E8F0] bg-[#F8FAFC] p-7 sm:flex-row sm:items-center ${
-                    idx === 1 ? 'lg:ml-8' : ''
-                  }`}
+                  className="flex flex-col justify-between gap-5 bg-[#F8FAFC] px-6 py-7 transition-colors hover:bg-white sm:flex-row sm:items-center md:px-12 lg:px-14"
                 >
                   <div>
                     <h3 className="font-display text-2xl font-bold text-[#1D394B]">
@@ -130,7 +129,7 @@ export const CareersPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handleApplyForRole(item.role)}
-                    className="inline-flex shrink-0 items-center gap-2 rounded-[4px] bg-[#366684] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#DB8D53]"
+                    className="inline-flex shrink-0 items-center gap-2 rounded-[4px] bg-[#34637D] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1D394B]"
                   >
                     <span>Apply</span>
                     <ArrowDown className="h-4 w-4" />
@@ -142,12 +141,14 @@ export const CareersPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 03 / APPLY TO TECNOGLANCE — Asymmetric 7/5 Split */}
-      <section id="apply" className="border-t border-[#E2E8F0] bg-[#F8FAFC] py-20">
-        <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-24">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            <Reveal className="border border-[#E2E8F0] bg-white p-8 md:p-10 lg:col-span-7">
-              <div className="h-1 w-16 bg-[#DB8D53]" />
+      <HatchBand variant="light" heightClassName="h-9 md:h-11" />
+
+      {/* 03 / APPLY TO TECNOGLANCE — Full-Width Hairline 7/5 Split */}
+      <section id="apply" className="border-t border-[#E2E8F0] bg-[#F8FAFC]">
+        <div className="mx-auto max-w-[1440px] border-x border-[#E2E8F0]">
+          <div className="grid grid-cols-1 divide-y divide-[#E2E8F0] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+            <Reveal className="bg-white px-6 py-14 md:px-12 md:py-16 lg:col-span-7 lg:px-14">
+              <div className="h-1 w-16 bg-accent-gradient" />
               <h2 className="mt-6 font-display text-3xl font-bold text-[#1D394B]">
                 Submit your application
               </h2>
@@ -175,7 +176,7 @@ export const CareersPage: React.FC = () => {
                       setMessage('');
                       setFiles([]);
                     }}
-                    className="mt-6 rounded-[4px] bg-[#366684] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#DB8D53]"
+                    className="mt-6 rounded-[4px] bg-[#34637D] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1D394B]"
                   >
                     Submit another application
                   </button>
@@ -255,7 +256,7 @@ export const CareersPage: React.FC = () => {
                   <div className="flex items-center justify-between pt-2">
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-2 rounded-[4px] bg-[#366684] px-7 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#DB8D53]"
+                      className="inline-flex items-center gap-2 rounded-[4px] bg-[#34637D] px-7 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#1D394B]"
                     >
                       <span>Submit application</span>
                       <ArrowUpRight className="h-4 w-4" />
@@ -266,8 +267,8 @@ export const CareersPage: React.FC = () => {
               )}
             </Reveal>
 
-            <Reveal delay={0.1} className="lg:col-span-5 lg:mt-12">
-              <div className="surface-paper-warm rounded-[6px] border border-[#E6E2DC] p-8 shadow-[0_8px_24px_-10px_rgba(29,57,75,0.08)]">
+            <Reveal delay={0.1} className="flex flex-col justify-between bg-[#F8FAFC] lg:col-span-5">
+              <div className="surface-paper-warm flex-1 px-6 py-14 md:px-10 md:py-16">
                 <h3 className="font-display text-2xl font-bold text-[#1D394B]">
                   Application checklist
                 </h3>
@@ -289,7 +290,7 @@ export const CareersPage: React.FC = () => {
                       desc: 'Use the upload field to select your CV.',
                     },
                   ].map((item) => (
-                    <div key={item.num} className="border-t border-[#E6E2DC] pt-4">
+                    <div key={item.num} className="border-t border-[#E2E8F0] pt-4">
                       <span className="font-mono text-xs font-bold text-[#DB8D53]">{item.num}</span>
                       <h4 className="mt-1 font-display text-base font-bold text-[#1D394B]">
                         {item.title}
@@ -300,14 +301,14 @@ export const CareersPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mt-6 flex items-center justify-between bg-[#366684] p-6 text-white">
+              <div className="flex items-center justify-between border-t border-[#E2E8F0] bg-[#366684] px-6 py-7 text-white md:px-10">
                 <div>
                   <h4 className="font-display text-lg font-bold">Questions about applying?</h4>
                   <p className="mt-1 text-sm text-slate-100/90">Get in touch with Tecnoglance.</p>
                 </div>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#DB8D53] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#C57840]"
+                  className="inline-flex shrink-0 items-center gap-1.5 bg-[#1D394B] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#1D394B]"
                 >
                   <span>Contact us</span>
                   <ArrowUpRight className="h-4 w-4" />

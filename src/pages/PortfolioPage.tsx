@@ -32,7 +32,7 @@ export const PortfolioPage: React.FC = () => {
       <section className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-7">
         <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-4 px-6 md:flex-row md:items-center md:px-12 lg:px-24">
           <div className="flex items-center gap-4">
-            <span className="h-6 w-1 bg-[#DB8D53]" />
+            <span className="h-6 w-1 bg-accent-gradient-v" />
             <h2 className="font-display text-lg font-bold text-[#1D394B]">
               Projects by location
             </h2>
@@ -75,7 +75,7 @@ export const PortfolioPage: React.FC = () => {
                   label="FIG. 01 / POWER LINE POINT CLOUD"
                   className="aspect-[16/10] w-full shadow-lg"
                 />
-                <div className="absolute -bottom-4 left-0 hidden h-1.5 w-28 bg-[#DB8D53] lg:block" />
+                <div className="absolute -bottom-4 left-0 hidden h-1.5 w-28 bg-accent-gradient lg:block" />
               </div>
             </Reveal>
 
@@ -83,7 +83,7 @@ export const PortfolioPage: React.FC = () => {
               delay={0.1}
               className="relative z-10 border border-[#E2E8F0] bg-white p-8 shadow-md md:p-10 lg:col-span-5 lg:-ml-20"
             >
-              <div className="h-1 w-16 bg-[#DB8D53]" />
+              <div className="h-1 w-16 bg-accent-gradient" />
               <h2 className="mt-5 font-display text-3xl font-bold text-[#1D394B] md:text-4xl">
                 Power line classification
               </h2>
@@ -114,7 +114,7 @@ export const PortfolioPage: React.FC = () => {
             </p>
           </Reveal>
 
-          <div className="mt-10 h-1 w-16 bg-[#DB8D53]" />
+          <div className="mt-10 h-1 w-16 bg-accent-gradient" />
 
           <div className="mt-6 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
             <Reveal delay={0.05} className="border border-[#E2E8F0] bg-white lg:col-span-7">
@@ -179,7 +179,7 @@ export const PortfolioPage: React.FC = () => {
         <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-24">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
-              <div className="h-1 w-14 bg-[#DB8D53]" />
+              <div className="h-1 w-14 bg-accent-gradient" />
               <h2 className="mt-6 font-display text-3xl font-bold text-[#1D394B] md:text-4xl">
                 Planning &amp; engineering consulting
               </h2>
